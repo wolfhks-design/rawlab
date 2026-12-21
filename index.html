@@ -781,7 +781,7 @@ $('mBack').onclick=()=>setMaskMode(false);
 $('mAdd').onclick=async e=>{const b=e.target.closest('button[data-t]');if(!b||!S())return;const t=b.dataset.t,m=newMask(t),p=photos[cur];
  const n=S().masks.filter(x=>x.type===t).length+1;m.name=MTYPES[t][0]+' '+n;
  if(t==='brush'){mtool='add'}else mtool='shape';
- change(s=>s.masks.push(m));selId=m.id;
+ showOv=true;change(s=>s.masks.push(m));selId=m.id;
  if(AI_TYPES[t]&&p.ai?.[AI_TYPES[t]]===undefined){busy(true,t==='sky'?'أدور على السماء…':'الذكاء الاصطناعي يحدد الهدف…');await tick();try{await ensureAI(p,PV,{masks:[m]})}finally{busy(false)}}
  if(t==='sky'&&!p.ai.sky){/* keep mask so user can brush it */}
  drawMaskPanel();render()};
@@ -799,7 +799,7 @@ function drawMaskPanel(){const s=S();if(!s)return;const ms=s.masks;
 $('mList').addEventListener('click',e=>{const row=e.target.closest('.mi');if(!row)return;const id=row.dataset.id,act=e.target.closest('[data-act]')?.dataset.act;
  if(act==='del'){change(s=>s.masks=s.masks.filter(m=>m.id!==id));if(selId===id)selId=S().masks.at(-1)?.id||null}
  else if(act==='eye'){change(s=>{const m=s.masks.find(m=>m.id===id);m.on=!m.on})}
- else{selId=id;const m=selMask();if(m.type==='brush'&&mtool==='shape')mtool='add'}drawMaskPanel();compose()});
+ else{if(selId!==id)showOv=true;selId=id;const m=selMask();if(m.type==='brush'&&mtool==='shape')mtool='add'}drawMaskPanel();compose()});
 $('mInv').onclick=()=>{if(!selMask())return;change(()=>{selMask().inv=!selMask().inv});drawMaskPanel()};
 $('mOv').onclick=()=>{showOv=!showOv;drawMaskPanel();drawOverlay()};
 $('mDup').onclick=()=>{const m=selMask();if(!m)return;const c=clone(m);c.id=Date.now().toString(36)+'d';c.name=(m.name||'')+' نسخة';change(s=>s.masks.push(c));selId=c.id;drawMaskPanel()};
@@ -807,11 +807,11 @@ $('mZero').onclick=()=>{const m=selMask();if(!m)return;change(()=>{for(const k i
 $('mClearBr').onclick=()=>{const m=selMask();if(!m)return;change(()=>{m.strokes=[]});drawMaskPanel()};
 $('mTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;mtool=b.dataset.m;drawMaskPanel();drawOverlay()};
 $('mSl').innerHTML=MADJ.map(d=>d.g?`<div class="grp">${d.g}</div>`:`<div class="sl"><span data-mk="${d.k}" title="اضغط مرتين للتصفير">${d.n}<small>${d.e}</small></span><output id="mo_${d.k}">0</output><input type="range" class="${d.cls||''}" id="m_${d.k}" min="${d.min??-100}" max="${d.max??100}" step="${d.step||1}" value="0"></div>`).join('');
-function mslider(id,get,set,after){const r=$(id);r.addEventListener('pointerdown',()=>{if(S())dragStart=clone(S())});
- r.addEventListener('input',()=>{if(!selMask())return;set(+r.value);after&&after(r.value);render()});
+function mslider(id,get,set,after,hide){const r=$(id);r.addEventListener('pointerdown',()=>{if(S())dragStart=clone(S())});
+ r.addEventListener('input',()=>{if(!selMask())return;if(hide&&showOv){showOv=false;$('mOv').classList.remove('on')}set(+r.value);after&&after(r.value);render()});
  r.addEventListener('change',()=>{const p=photos[cur];if(!p)return;p.hist.push(dragStart||clone(p.s));dragStart=null;p.fut=[];save()})}
-MADJ.forEach(d=>d.k&&mslider('m_'+d.k,null,v=>selMask().a[d.k]=v,v=>$('mo_'+d.k).textContent=fmtV({k:d.k,min:-1},v)));
-mslider('r_mamt',null,v=>selMask().amt=v,v=>$('o_mamt').textContent=v);
+MADJ.forEach(d=>d.k&&mslider('m_'+d.k,null,v=>selMask().a[d.k]=v,v=>$('mo_'+d.k).textContent=fmtV({k:d.k,min:-1},v),1));
+mslider('r_mamt',null,v=>selMask().amt=v,v=>$('o_mamt').textContent=v,1);
 mslider('r_mf',null,v=>selMask().g.f=v/100,v=>$('o_mf').textContent=v);
 mslider('r_ma',null,v=>selMask().g.a=v,v=>$('o_ma').textContent=v);
 document.querySelectorAll('[data-mk]').forEach(sp=>sp.addEventListener('dblclick',()=>{const m=selMask();if(!m)return;change(()=>m.a[sp.dataset.mk]=0);drawMaskPanel()}));
