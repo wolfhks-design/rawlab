@@ -222,7 +222,7 @@ summary::-webkit-details-marker{display:none}
     </div>
     <div id="mRad" style="display:none;gap:3px">
      <div class="sl"><span>نعومة الحافة <small>Feather</small></span><output id="o_mf">50</output><input type="range" id="r_mf" min="0" max="100" value="50"></div>
-     <div class="sl"><span>تدوير الدائرة</span><output id="o_ma">0</output><input type="range" id="r_ma" min="-90" max="90" value="0"></div>
+     <div class="sl"><span>تدوير الدائرة</span><output id="o_ma">0</output><input type="range" id="r_ma" min="-180" max="180" value="0"></div>
     </div>
     <div class="row"><button id="mOv" class="on">إظهار التحديد</button><button id="mInv">عكس</button><button id="mDup">نسخ</button></div>
     <div class="sl"><span>الكمية <small>Amount</small></span><output id="o_mamt">100</output><input type="range" id="r_mamt" min="0" max="100" value="100"></div>
@@ -788,7 +788,7 @@ $('mAdd').onclick=async e=>{const b=e.target.closest('button[data-t]');if(!b||!S
 function drawMaskPanel(){const s=S();if(!s)return;const ms=s.masks;
  $('mList').innerHTML=ms.length?ms.map(m=>`<div class="mi${m.id===selId?' on':''}" data-id="${m.id}"><i style="background:${MTYPES[m.type][1]}"></i><span>${esc(m.name||MTYPES[m.type][0])}${m.inv?' (معكوس)':''}</span><button data-act="eye" title="إخفاء/إظهار">${m.on?'👁':'—'}</button><button data-act="del" title="حذف">✕</button></div>`).join(''):'<div class="grp" style="padding:4px 2px">ما في ماسكات. اختر نوع من فوق.</div>';
  const m=selMask();$('mEdit').style.display=m?'grid':'none';if(!m)return;
- $('mHint').textContent={subject:'الذكاء الاصطناعي حدد الشي البارز (طير، حيوان، شخص). صلّح الأطراف بفرشاة الإضافة أو المسح.',bg:'كل شي ما عدا الهدف. صلّح بالفرشاة إذا احتجت.',sky:'تم تحديد السماء تلقائياً. إذا فاتته أجزاء أضفها بالفرشاة.',linear:'اسحب الخط الأول (التأثير كامل) والأخير (بدون تأثير). الخط الوسطي يحرك الكل.',radial:'اسحب النقطة الوسطى تحرك الدائرة، والنقاط على الحافة تكبّرها.',brush:'لوّن بإصبعك أو بالقلم على المكان اللي تبغى تعدله.'}[m.type];
+ $('mHint').textContent={subject:'الذكاء الاصطناعي حدد الشي البارز (طير، حيوان، شخص). صلّح الأطراف بفرشاة الإضافة أو المسح.',bg:'كل شي ما عدا الهدف. صلّح بالفرشاة إذا احتجت.',sky:'تم تحديد السماء تلقائياً. إذا فاتته أجزاء أضفها بالفرشاة.',linear:'اسحب الخط الأول (التأثير كامل) والأخير (بدون تأثير). الخط الوسطي يحرك الكل.',radial:'اسحبها من أي مكان داخلها عشان تحركها، والنقاط البيضاء على الحافة تكبّرها وتصغّرها (تقدر تخليها بيضاوية)، والنقطة الصفراء فوق تدوّرها أفقي أو راسي أو مايل.',brush:'لوّن بإصبعك أو بالقلم على المكان اللي تبغى تعدله.'}[m.type];
  $('mInv').classList.toggle('on',m.inv);$('mOv').classList.toggle('on',showOv);
  [...$('mTools').children].forEach(b=>{b.classList.toggle('on',b.dataset.m===mtool);b.style.display=b.dataset.m==='shape'&&m.type==='brush'?'none':''});
  $('mRad').style.display=m.type==='radial'?'grid':'none';
@@ -817,7 +817,7 @@ mslider('r_ma',null,v=>selMask().g.a=v,v=>$('o_ma').textContent=v);
 document.querySelectorAll('[data-mk]').forEach(sp=>sp.addEventListener('dblclick',()=>{const m=selMask();if(!m)return;change(()=>m.a[sp.dataset.mk]=0);drawMaskPanel()}));
 [['r_bs',v=>BR.r=v/1000,'o_bs'],['r_bf',v=>BR.f=v/100,'o_bf'],['r_bfl',v=>BR.fl=v/100,'o_bfl']].forEach(([id,f,o])=>$(id).addEventListener('input',()=>{f(+$(id).value);$(o).textContent=$(id).value}));
 // overlay: red tint + handles
-let ovCache=null;
+let ovCache=null;const ROTOFF=.06;
 function drawMaskOverlay(){if(!maskMode||!PV)return;const m=selMask();if(!m)return;const s=S(),p=photos[cur],X=xf(s,false),W=ovl.width,H=ovl.height;
  if(showOv&&m.on!==false){const vw2=Math.max(8,PV.w>>1),vh2=Math.max(8,PV.h>>1),asp=PV.h/PV.w;
   const cm=compileMasks({masks:[{...m,on:true,a:{exp:1}}]},p,asp);const c=ovCache&&ovCache.width===vw2&&ovCache.height===vh2?ovCache:(ovCache=Object.assign(document.createElement('canvas'),{width:vw2,height:vh2}));
@@ -833,7 +833,8 @@ function drawMaskOverlay(){if(!maskMode||!PV)return;const m=selMask();if(!m)retu
   octx.setLineDash([]);dot(g.x0,g.y0,'#45d483');dot(g.x1,g.y1,'#fff');dot((g.x0+g.x1)/2,(g.y0+g.y1)/2,'#fff')}
  if(m.type==='radial'){const g=m.g,a=g.a*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),pt=(px,py)=>[g.cx+px*c-py*sn,(g.cy*asp+px*sn+py*c)/asp];
   for(const [k,col] of[[1,'#fff'],[1-g.f,'#fff6']]){octx.strokeStyle=col;octx.beginPath();for(let i=0;i<=64;i++){const t=i/64*Math.PI*2,[u,v]=pt(Math.cos(t)*g.rx*k,Math.sin(t)*g.ry*k),[x,y]=P(u,v);i?octx.lineTo(x,y):octx.moveTo(x,y)}octx.stroke()}
-  dot(g.cx,g.cy,'#c57bff');dot(...pt(g.rx,0),'#fff');dot(...pt(0,g.ry),'#fff');dot(...pt(-g.rx,0),'#fff');dot(...pt(0,-g.ry),'#fff')}}
+  dot(g.cx,g.cy,'#c57bff');dot(...pt(g.rx,0),'#fff');dot(...pt(0,g.ry),'#fff');dot(...pt(-g.rx,0),'#fff');dot(...pt(0,-g.ry),'#fff');
+  const rh=pt(0,-g.ry-ROTOFF),re=P(...pt(0,-g.ry)),rp=P(...rh);octx.strokeStyle='#fff';octx.setLineDash([6,5]);octx.beginPath();octx.moveTo(...re);octx.lineTo(...rp);octx.stroke();octx.setLineDash([]);dot(...rh,'#e8b04b')}}
 function brushCursor(e){if(!maskMode||mtool==='shape'||!selMask()||drag?.mask)return;drawOverlay();const r=disp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*ovl.width,y=(e.clientY-r.top)/r.height*ovl.height,s=S(),rad=BR.r*PV.w*ovl.width/geom(s,PV.w,PV.h).cw;
  octx.strokeStyle='#fff';octx.lineWidth=Math.max(1.5,ovl.width/600);octx.beginPath();octx.arc(x,y,rad,0,7);octx.stroke();octx.strokeStyle='#fff8';octx.beginPath();octx.arc(x,y,rad*(1-BR.f),0,7);octx.stroke()}
 function maskDown(p,e){const m=selMask(),s=S(),[u,v]=xf(s,false).inv(p.x,p.y),asp=PV.h/PV.w,snap=clone(s);
@@ -842,7 +843,7 @@ function maskDown(p,e){const m=selMask(),s=S(),[u,v]=xf(s,false).inv(p.x,p.y),as
  let h=null;
  if(m.type==='linear'){const g=m.g;h=near(g.x0,g.y0)?'p0':near(g.x1,g.y1)?'p1':near((g.x0+g.x1)/2,(g.y0+g.y1)/2)?'mid':null}
  if(m.type==='radial'){const g=m.g,a=g.a*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),pt=(px,py)=>[g.cx+px*c-py*sn,(g.cy*asp+px*sn+py*c)/asp];
-  h=near(g.cx,g.cy)?'c':(near(...pt(g.rx,0))||near(...pt(-g.rx,0)))?'rx':(near(...pt(0,g.ry))||near(...pt(0,-g.ry)))?'ry':null;
+  h=near(...pt(0,-g.ry-ROTOFF))?'rot':near(g.cx,g.cy)?'c':(near(...pt(g.rx,0))||near(...pt(-g.rx,0)))?'rx':(near(...pt(0,g.ry))||near(...pt(0,-g.ry)))?'ry':null;
   if(!h){const dx=u-g.cx,dy=v*asp-g.cy*asp,px=(dx*c+dy*sn)/g.rx,py=(-dx*sn+dy*c)/g.ry;if(px*px+py*py<1)h='c'}}
  if(!h){if(zoom){drag={pan:1,sx:e.clientX,sy:e.clientY,px:panX,py:panY}}return}
  drag={mask:1,snap,h,u0:u,v0:v,g0:clone(m.g)}}
@@ -851,6 +852,7 @@ function maskMove(p){const m=selMask(),s=S();if(!m)return;const [u,v]=xf(s,false
  const g=m.g,g0=drag.g0,du=u-drag.u0,dv=v-drag.v0;
  if(drag.h==='p0'){g.x0=u;g.y0=v}else if(drag.h==='p1'){g.x1=u;g.y1=v}else if(drag.h==='mid'){g.x0=g0.x0+du;g.y0=g0.y0+dv;g.x1=g0.x1+du;g.y1=g0.y1+dv}
  else if(drag.h==='c'){g.cx=g0.cx+du;g.cy=g0.cy+dv}
+ else if(drag.h==='rot'){let d=Math.atan2(u-g.cx,-(v-g.cy)*asp)*180/Math.PI;for(const t of[-180,-90,0,90,180])if(Math.abs(d-t)<4)d=t;g.a=Math.round(d);$('r_ma').value=g.a;$('o_ma').textContent=g.a}
  else{const a=g.a*Math.PI/180,dx=u-g.cx,dy=(v-g.cy)*asp,px=dx*Math.cos(a)+dy*Math.sin(a),py=-dx*Math.sin(a)+dy*Math.cos(a);if(drag.h==='rx')g.rx=Math.max(.01,Math.abs(px));else g.ry=Math.max(.01,Math.abs(py))}
  render()}
 let ptk=0;function paintTick(){if(ptk)return;ptk=requestAnimationFrame(()=>{ptk=0;const p=photos[cur],m=selMask();if(!m)return;// incremental raster
