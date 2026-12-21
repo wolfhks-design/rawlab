@@ -37,6 +37,45 @@ header{display:flex;gap:6px;align-items:center;padding:7px 10px;background:#0b0b
 header h1{font-size:16px;margin:0 0 0 6px;white-space:nowrap;display:flex;gap:7px;align-items:center}
 header h1 i{width:20px;height:20px;border-radius:50%;border:5px solid var(--acc);display:inline-block}
 .sp{flex:1}
+#app{position:relative}
+.tabs{display:flex;background:#1b1c1e;border-radius:9px;padding:2px;gap:2px;flex:none}
+.tabs button{border:0;background:none;min-height:34px}
+.tabs button.on{background:var(--p2);color:var(--acc)}
+body.lib header .ed{display:none}
+body.lib #mid,body.lib #strip{display:none}
+#lib{display:none;grid-row:2/4;grid-template-rows:auto 1fr;overflow:hidden}
+body.lib #lib{display:grid}
+#lbar{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--p);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+#lbar .seg{flex:none}
+#lgrid{overflow-y:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--ts,190px),1fr));gap:8px;align-content:start}
+.lc{position:relative;background:#1b1c1e;border-radius:8px;border:2px solid transparent;cursor:pointer;display:grid;grid-template-rows:auto auto;overflow:hidden;padding:0;text-align:start;min-height:0}
+.lc.cur{border-color:var(--acc)}
+.lc.sel::before{content:"✓";position:absolute;top:6px;right:6px;z-index:2;background:var(--acc);color:#000;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-weight:700}
+.lc .im{aspect-ratio:3/2;background:#0e0f10 center/contain no-repeat;display:grid;place-items:center;color:var(--mu);font-size:12px}
+.lc.rej .im{opacity:.3}
+.lc .cap{display:flex;justify-content:space-between;gap:4px;padding:4px 7px;font-size:12px;align-items:center}
+.lc .cap span{direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9cace}
+.lc .st{color:var(--acc);letter-spacing:1px;white-space:nowrap}
+.lc .fl{position:absolute;top:6px;left:6px;font-size:13px;background:#000a;border-radius:6px;padding:0 6px}
+#lempty{grid-column:1/-1;display:grid;place-items:center;padding:40px 10px}
+#lempty>div{max-width:480px;background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:22px}
+#lempty p,#lempty li{color:var(--mu)}
+#loupe{position:fixed;inset:0;background:#08090a;z-index:40;display:none;grid-template-columns:1fr 290px;grid-template-rows:1fr auto}
+#loupe.on{display:grid}
+#lv{position:relative;overflow:hidden;touch-action:none;grid-row:1/3}
+#lv img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+#lv .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;font-size:26px;background:#000a;border-color:#0000;z-index:3}
+#lprev{right:10px}#lnext{left:10px}
+#lx{position:absolute;top:10px;right:10px;z-index:3}
+#lcount{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000a;padding:2px 12px;border-radius:12px;font-size:13px;direction:ltr;z-index:3}
+#linfo{background:var(--p);border-inline-end:1px solid var(--ln);overflow-y:auto;padding:14px;display:grid;gap:10px;align-content:start;grid-row:1/3}
+#linfo h3{margin:0;font-size:15px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+#linfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:13px}
+#linfo dt{color:var(--mu)}#linfo dd{margin:0;direction:ltr;text-align:right}
+.stars{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
+.stars button{width:40px;min-height:40px;padding:0;font-size:20px;background:none;border:0;color:#555}
+.stars button.on{color:var(--acc)}
+@media(max-width:860px){#loupe{grid-template-columns:1fr;grid-template-rows:1fr auto}#lv{grid-row:1}#linfo{grid-row:2;max-height:40vh;border:0;border-top:1px solid var(--ln)}}
 #mid{display:grid;grid-template-columns:1fr 330px;overflow:hidden}
 #vw{position:relative;overflow:hidden;background:#0d0d0e;touch-action:none}
 #disp{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:auto;box-shadow:0 8px 40px #000}
@@ -73,6 +112,7 @@ summary::-webkit-details-marker{display:none}
 .row>button{flex:1}
 .seg{display:flex;background:#151617;border-radius:8px;padding:2px;gap:2px}
 .seg button{flex:1;border:0;background:none;min-height:32px;padding:0 4px;font-size:12px}
+#lFilt button{flex:none;padding:0 9px;white-space:nowrap}
 .seg button.on{background:var(--p2);color:var(--acc);box-shadow:none}
 .dots{display:flex;gap:6px;justify-content:center;margin:4px 0}
 .dots button{width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;border:2px solid transparent}
@@ -116,19 +156,20 @@ summary::-webkit-details-marker{display:none}
 <header>
  <h1><i></i>مختبر الرو</h1>
  <button id="ver" title="اضغط عشان تتأكد من التحديثات"></button>
- <button id="bOpen" class="pri">فتح صور</button>
- <button id="bBA" title="قبل / بعد (\)">قبل/بعد</button>
- <button id="bMask" title="تعديل موضعي: الهدف، السماء، الخلفية، مدرّج، دائري، فرشاة (M)">ماسك</button>
- <button id="bCrop" title="قص وتعديل الميلان (C)">قص</button>
- <button id="bWB" title="اضغط على شي رمادي أو أبيض في الصورة">موازنة بالقطّارة</button>
- <button id="bZoom" title="تكبير (Z)">تكبير</button>
- <button id="bUndo" title="تراجع">↶</button>
- <button id="bRedo" title="إعادة">↷</button>
+ <div class="tabs"><button id="tLib">المستعرض</button><button id="tEd" class="on">المحرر</button></div>
+ <button class="ed pri" id="bOpen">فتح صور</button>
+ <button class="ed" id="bBA" title="قبل / بعد (\)">قبل/بعد</button>
+ <button class="ed" id="bMask" title="تعديل موضعي: الهدف، السماء، الخلفية، مدرّج، دائري، فرشاة (M)">ماسك</button>
+ <button class="ed" id="bCrop" title="قص وتعديل الميلان (C)">قص</button>
+ <button class="ed" id="bWB" title="اضغط على شي رمادي أو أبيض في الصورة">موازنة بالقطّارة</button>
+ <button class="ed" id="bZoom" title="تكبير (Z)">تكبير</button>
+ <button class="ed" id="bUndo" title="تراجع">↶</button>
+ <button class="ed" id="bRedo" title="إعادة">↷</button>
  <span class="sp"></span>
- <button id="bCopy">نسخ الإعدادات</button>
- <button id="bPaste">لصق</button>
- <button id="bSync" title="طبّق إعدادات هذي الصورة على الصور المحددة">مزامنة</button>
- <button id="bExport" class="pri">تصدير</button>
+ <button class="ed" id="bCopy">نسخ الإعدادات</button>
+ <button class="ed" id="bPaste">لصق</button>
+ <button class="ed" id="bSync" title="طبّق إعدادات هذي الصورة على الصور المحددة">مزامنة</button>
+ <button class="ed pri" id="bExport">تصدير</button>
 </header>
 
 <div id="mid">
@@ -217,6 +258,36 @@ summary::-webkit-details-marker{display:none}
  </aside>
 </div>
 <div id="strip"></div>
+<section id="lib">
+ <div id="lbar">
+  <button class="pri" id="lDir">فتح مجلد</button>
+  <button id="lFiles">اختر صور</button>
+  <div class="seg" id="lFilt" style="flex-wrap:nowrap"><button data-f="all" class="on">الكل</button><button data-f="pick">⚑ المختارة</button><button data-f="s1">١★+</button><button data-f="s3">٣★+</button><button data-f="s5">٥★</button><button data-f="nrej">بدون المرفوضة</button></div>
+  <select id="lSort" aria-label="الترتيب"><option value="name">بالاسم</option><option value="date">بتاريخ التصوير</option><option value="rate">بالتقييم</option></select>
+  <label style="display:flex;align-items:center;gap:6px;color:var(--mu);font-size:13px">الحجم <input type="range" id="lSize" min="110" max="420" value="190" style="width:90px;direction:ltr;accent-color:var(--acc)"></label>
+  <span class="sp"></span>
+  <span id="lStat" style="color:var(--mu);font-size:13px"></span>
+  <button id="lSelMode">تحديد</button>
+  <button id="lToEd" class="pri" style="display:none">افتح المحددة في المحرر</button>
+  <button id="lCopy" title="ينسخ أسماء الصور المختارة أو المحددة">نسخ الأسماء</button>
+ </div>
+ <div id="lgrid"><div id="lempty"><div>
+  <h2 style="margin:0 0 6px">مستعرض صور الرو</h2>
+  <p>اختر مجلد الصور من الهارد، وبتطلع لك كل الصور مرة وحدة بسرعة، حتى صور الرو.</p>
+  <ul>
+   <li>اضغط على أي صورة تكبر، وقلّب بالأسهم أو بالسحب.</li>
+   <li>قيّم بالنجوم (1–5)، و P للمختارة، و X للمرفوضة.</li>
+   <li>صفّي المختارة، وافتحها في المحرر بضغطة.</li>
+  </ul>
+  <div class="row"><button class="pri" id="lDir2">فتح مجلد</button><button id="lFiles2">اختر صور</button></div>
+ </div></div></div>
+</section>
+<div id="loupe" role="dialog" aria-label="عرض الصورة">
+ <div id="lv"><img id="limg" alt=""><button id="lx">✕ رجوع</button><span id="lcount"></span><button class="nav" id="lprev" aria-label="السابقة">›</button><button class="nav" id="lnext" aria-label="التالية">‹</button></div>
+ <aside id="linfo"></aside>
+</div>
+<input type="file" id="lIn" multiple hidden>
+<input type="file" id="lInDir" webkitdirectory multiple hidden>
 </div>
 
 <input type="file" id="fIn" multiple hidden>
@@ -849,6 +920,103 @@ $('xGo').onclick=async()=>{save();const which=$('xWhich').value,list=which==='cu
    links.map(l=>`<div><img alt="" src="${l.url}"><div class="row" style="align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--mu);direction:ltr">${esc(l.name)}</span><a href="${l.url}" download="${esc(l.name)}" style="color:var(--acc)">تنزيل</a></div></div>`).join('');
   if(canShare)$('xShare').onclick=async()=>{try{await navigator.share({files:links.map(l=>new File([l.blob],l.name,{type:l.blob.type}))})}catch(e){if(e.name!=='AbortError')toast('ما قدرت أفتح المشاركة')}}}
  else toast('تم التصدير ✓')};
+
+/* =================== المستعرض =================== */
+let LIB=[],lcur=-1,lfilt='all',selMode=false;const lsel=new Set();
+const rk=f=>'rawlab:r:'+f.name+':'+f.size;
+function setTab(t){document.body.classList.toggle('lib',t==='lib');$('tLib').classList.toggle('on',t==='lib');$('tEd').classList.toggle('on',t!=='lib');if(t!=='lib'&&PV)layout()}
+$('tLib').onclick=()=>setTab('lib');$('tEd').onclick=()=>setTab('ed');
+const hasDir='webkitdirectory' in document.createElement('input')&&!/iPad|iPhone/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+if(!hasDir){$('lDir').style.display='none';$('lDir2').style.display='none'}
+$('lDir').onclick=$('lDir2').onclick=()=>$('lInDir').click();$('lFiles').onclick=$('lFiles2').onclick=()=>$('lIn').click();
+$('lIn').onchange=e=>{libAdd([...e.target.files]);e.target.value=''};$('lInDir').onchange=e=>{libAdd([...e.target.files]);e.target.value=''};
+$('lib').addEventListener('dragover',e=>e.preventDefault());$('lib').addEventListener('drop',e=>{e.preventDefault();libAdd([...e.dataTransfer.files])});
+const isImg=f=>RAWX.test(f.name)||/\.(jpe?g|png|tiff?|heic|heif|webp)$/i.test(f.name);
+function libAdd(fs){fs=fs.filter(isImg);if(!fs.length)return toast('ما لقيت صور في اللي اخترته');
+ const seen=new Set(LIB.map(x=>x.f.name+x.f.size));
+ for(const f of fs){if(seen.has(f.name+f.size))continue;let r={s:0,p:0};try{const j=localStorage.getItem(rk(f));if(j)r=JSON.parse(j)}catch{}LIB.push({f,r,thumb:null,info:null})}
+ drawLib();libThumbs()}
+// --- tiny TIFF / EXIF reader (no decoding) ---
+function exifOf(buf){const d=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);let base=-1;
+ const isT=o=>(d.getUint16(o)===0x4949||d.getUint16(o)===0x4D4D);
+ if(buf.length>8&&isT(0))base=0;else{for(let i=0;i<buf.length-10;i++){if(buf[i]===0x45&&buf[i+1]===0x78&&buf[i+2]===0x69&&buf[i+3]===0x66&&buf[i+4]===0&&buf[i+5]===0&&isT(i+6)){base=i+6;break}}}
+ if(base<0)return{};const le=d.getUint16(base)===0x4949,u16=o=>d.getUint16(base+o,le),u32=o=>d.getUint32(base+o,le),out={};
+ const str=(o,n)=>{let t='';for(let i=0;i<n;i++){const c=buf[base+o+i];if(!c)break;t+=String.fromCharCode(c)}return t.trim()};
+ const rat=o=>{const a=u32(o),b=u32(o+4);return b?a/b:0};
+ function ifd(off,depth){if(depth>3||off<=0||base+off+2>buf.length)return;const n=u16(off);for(let i=0;i<n;i++){const e=off+2+i*12;if(base+e+12>buf.length)return;const tag=u16(e),type=u16(e+2),cnt=u32(e+4),vo=e+8,ptr=cnt*([0,1,1,2,4,8,1,1,2,4,8,4,8][type]||1)>4?u32(vo):vo;
+  try{switch(tag){case 0x10F:out.make=str(ptr,cnt);break;case 0x110:out.model=str(ptr,cnt);break;case 0x112:out.ori=u16(vo);break;case 0x132:out.date=out.date||str(ptr,cnt);break;
+   case 0x8769:ifd(u32(vo),depth+1);break;case 0x829A:out.exp=rat(ptr);break;case 0x829D:out.fn=rat(ptr);break;case 0x8827:out.iso=type===3?u16(vo):u32(vo);break;
+   case 0x9003:out.date=str(ptr,cnt);break;case 0x920A:out.fl=rat(ptr);break;case 0xA434:out.lens=str(ptr,cnt);break;case 0xA002:out.w=type===3?u16(vo):u32(vo);break;case 0xA003:out.h=type===3?u16(vo):u32(vo);break}}catch{}}}
+ ifd(u32(4),0);return out}
+async function headInfo(f){const head=new Uint8Array(await f.slice(0,Math.min(f.size,512*1024)).arrayBuffer());return exifOf(head)}
+function oriDraw(bmp,ori,max){const sw=ori>=5,s=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),h=Math.round(bmp.height*s),c=document.createElement('canvas');c.width=sw?h:w;c.height=sw?w:h;const x=c.getContext('2d');
+ if(ori===3){x.translate(w,h);x.rotate(Math.PI)}else if(ori===6){x.translate(h,0);x.rotate(Math.PI/2)}else if(ori===8){x.translate(0,w);x.rotate(-Math.PI/2)}x.drawImage(bmp,0,0,w,h);return c}
+async function previewBmp(f){// fast: look for a JPEG preview in the first 6MB, then whole file
+ if(!RAWX.test(f.name))return createImageBitmap(f);
+ try{const part=f.size>8e6?f.slice(0,6e6):f;const b=await embeddedJpeg(part);if(b.width>=1000||part===f)return b}catch{}return embeddedJpeg(f)}
+let thumbBusy=false;
+async function libThumbs(){if(thumbBusy)return;thumbBusy=true;try{for(const it of LIB){if(it.thumb)continue;
+ try{it.info=it.info||await headInfo(it.f);const b=await previewBmp(it.f),ori=RAWX.test(it.f.name)?(it.info.ori||1):1;const c=oriDraw(b,ori,480);b.close&&b.close();it.thumb=c.toDataURL('image/jpeg',.75);it.tw=c.width;it.th=c.height}catch(e){it.thumb='x'}
+ const el=document.querySelector(`.lc[data-k="${CSS.escape(it.f.name+':'+it.f.size)}"] .im`);if(el){if(it.thumb!=='x'){el.style.backgroundImage=`url(${it.thumb})`;el.textContent=''}else el.textContent='ما قدرت أعرضها'}
+ if(lsort==='date')drawLib()}}finally{thumbBusy=false}}
+let lsort='name';
+function view(){let v=LIB.filter(it=>{const r=it.r;switch(lfilt){case 'pick':return r.p===1;case 's1':return r.s>=1;case 's3':return r.s>=3;case 's5':return r.s===5;case 'nrej':return r.p!==-1;default:return true}});
+ const by={name:(a,b)=>a.f.name.localeCompare(b.f.name,'en',{numeric:true}),date:(a,b)=>(a.info?.date||'').localeCompare(b.info?.date||'')||a.f.name.localeCompare(b.f.name),rate:(a,b)=>b.r.s-a.r.s||b.r.p-a.r.p}[lsort];return v.sort(by)}
+const stars=n=>n?'★'.repeat(n):'';
+function drawLib(){const v=view();if(!LIB.length)return;$('lempty')?.remove();
+ $('lgrid').innerHTML=v.map(it=>{const k=it.f.name+':'+it.f.size;return `<button class="lc${lsel.has(k)?' sel':''}${it.r.p===-1?' rej':''}${LIB[lcur]===it?' cur':''}" data-k="${esc(k)}"><div class="im" style="${it.thumb&&it.thumb!=='x'?`background-image:url(${it.thumb})`:''}">${it.thumb?'':'…'}</div>${it.r.p?`<span class="fl">${it.r.p===1?'⚑ مختارة':'✕ مرفوضة'}</span>`:''}<div class="cap"><span>${esc(it.f.name)}</span><b class="st">${stars(it.r.s)}</b></div></button>`}).join('')||'<p style="color:var(--mu)">ما في صور بهذا الفلتر.</p>';
+ const picks=LIB.filter(x=>x.r.p===1).length;$('lStat').textContent=`${v.length} من ${LIB.length} صورة`+(picks?` · ${picks} مختارة`:'')+(lsel.size?` · ${lsel.size} محددة`:'');
+ $('lToEd').style.display=lsel.size?'':'none'}
+$('lgrid').addEventListener('click',e=>{const c=e.target.closest('.lc');if(!c)return;const k=c.dataset.k,i=LIB.findIndex(x=>x.f.name+':'+x.f.size===k);
+ if(selMode||e.shiftKey||e.metaKey||e.ctrlKey){lsel.has(k)?lsel.delete(k):lsel.add(k);drawLib();return}openLoupe(i)});
+$('lFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;lfilt=b.dataset.f;[...$('lFilt').children].forEach(x=>x.classList.toggle('on',x===b));drawLib()};
+$('lSort').onchange=()=>{lsort=$('lSort').value;drawLib()};
+$('lSize').oninput=()=>$('lgrid').style.setProperty('--ts',$('lSize').value+'px');
+$('lSelMode').onclick=()=>{selMode=!selMode;$('lSelMode').classList.toggle('on',selMode);if(!selMode){lsel.clear();drawLib()}toast(selMode?'اضغط على الصور عشان تحددها':'تم إلغاء التحديد')};
+$('lToEd').onclick=()=>{const fs=LIB.filter(x=>lsel.has(x.f.name+':'+x.f.size)).map(x=>x.f);if(!fs.length)return;setTab('ed');addFiles(fs);lsel.clear();selMode=false;$('lSelMode').classList.remove('on');drawLib()};
+$('lCopy').onclick=async()=>{const list=(lsel.size?LIB.filter(x=>lsel.has(x.f.name+':'+x.f.size)):LIB.filter(x=>x.r.p===1)).map(x=>x.f.name);if(!list.length)return toast('ما في صور مختارة أو محددة');
+ try{await navigator.clipboard.writeText(list.join('\n'));toast(`تم نسخ ${list.length} اسم`)}catch{toast('ما قدرت أنسخ')}};
+function rate(it,ch){Object.assign(it.r,ch);try{localStorage.setItem(rk(it.f),JSON.stringify(it.r))}catch{}}
+// --- loupe ---
+let lz=0,lpx=0,lpy=0,lurl=null,ltok=0;
+function lorder(){return view()}
+async function openLoupe(i){lcur=i;$('loupe').classList.add('on');const it=LIB[i],tok=++ltok;const img=$('limg');
+ const ord=lorder(),pos=ord.indexOf(it);$('lcount').textContent=`${pos+1} / ${ord.length}`;
+ if(it.thumb&&it.thumb!=='x'){img.src=it.thumb;img.dataset.w=it.tw;img.dataset.h=it.th;lz=0;lfit()}
+ linfo(it);
+ try{it.info=it.info||await headInfo(it.f);const b=await (RAWX.test(it.f.name)?embeddedJpeg(it.f):createImageBitmap(it.f));if(tok!==ltok)return;
+  const c=oriDraw(b,RAWX.test(it.f.name)?(it.info.ori||1):1,4096);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(tok!==ltok)return;
+  if(lurl)URL.revokeObjectURL(lurl);lurl=URL.createObjectURL(blob);img.src=lurl;img.dataset.w=c.width;img.dataset.h=c.height;if(!lz)lfit();linfo(it)}catch(e){if(tok===ltok&&!it.thumb)toast('ما قدرت أعرض هذي الصورة')}
+ // preload next
+ const nx=ord[pos+1];if(nx&&!nx.info)headInfo(nx.f).then(x=>nx.info=x).catch(()=>{})}
+function lfit(){const r=$('lv').getBoundingClientRect(),img=$('limg'),w=+img.dataset.w||1,h=+img.dataset.h||1,sc=lz?Math.max(1,Math.min(r.width/w,r.height/h)*3):Math.min(r.width/w,r.height/h);
+ if(!lz){lpx=(r.width-w*sc)/2;lpy=(r.height-h*sc)/2}img.style.width=w*sc+'px';img.style.height=h*sc+'px';img.style.transform=`translate(${lpx}px,${lpy}px)`}
+function linfo(it){const x=it.info||{},sh=x.exp?(x.exp>=1?x.exp+'s':'1/'+Math.round(1/x.exp)):'';
+ const rows=[['الكاميرا',[x.make,x.model].filter(Boolean).join(' ')],['العدسة',x.lens],['البعد البؤري',x.fl?Math.round(x.fl)+'mm':''],['الفتحة',x.fn?'f/'+(+x.fn).toFixed(1):''],['السرعة',sh],['ISO',x.iso],['التاريخ',x.date],['الحجم',(it.f.size/1048576).toFixed(1)+' MB']].filter(r=>r[1]);
+ $('linfo').innerHTML=`<h3>${esc(it.f.name)}</h3><div class="stars" id="lst">${[1,2,3,4,5].map(n=>`<button data-s="${n}" class="${n<=it.r.s?'on':''}" aria-label="${n} نجوم">★</button>`).join('')}</div>
+  <div class="row"><button id="lpk" class="${it.r.p===1?'on':''}">⚑ مختارة (P)</button><button id="lrj" class="${it.r.p===-1?'on':''}">✕ مرفوضة (X)</button></div>
+  <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+  <button class="pri" id="led">تعديل في المحرر (E)</button><button id="lzm">تكبير (Z)</button>
+  <p style="color:var(--mu);font-size:12px;margin:0">الأسهم للتنقل · 1–5 للنجوم · 0 يشيل التقييم · Esc للرجوع</p>`;
+ $('lst').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.s;rate(it,{s:it.r.s===n?0:n});linfo(it);drawLib()};
+ $('lpk').onclick=()=>{rate(it,{p:it.r.p===1?0:1});linfo(it);drawLib()};$('lrj').onclick=()=>{rate(it,{p:it.r.p===-1?0:-1});linfo(it);drawLib()};
+ $('led').onclick=()=>{closeLoupe();setTab('ed');addFiles([it.f])};$('lzm').onclick=()=>{lz=lz?0:1;lfit()}}
+function closeLoupe(){$('loupe').classList.remove('on');ltok++;drawLib()}
+function lstep(d){const ord=lorder(),pos=ord.indexOf(LIB[lcur]),nx=ord[pos+d];if(nx)openLoupe(LIB.indexOf(nx))}
+$('lx').onclick=closeLoupe;$('lprev').onclick=()=>lstep(-1);$('lnext').onclick=()=>lstep(1);
+addEventListener('resize',()=>{if($('loupe').classList.contains('on'))lfit()});
+let lsw=null;
+$('lv').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;$('lv').setPointerCapture(e.pointerId);lsw={x:e.clientX,y:e.clientY,px:lpx,py:lpy,t:Date.now()}});
+$('lv').addEventListener('pointermove',e=>{if(!lsw||!lz)return;lpx=lsw.px+e.clientX-lsw.x;lpy=lsw.py+e.clientY-lsw.y;$('limg').style.transform=`translate(${lpx}px,${lpy}px)`});
+$('lv').addEventListener('pointerup',e=>{if(!lsw)return;const dx=e.clientX-lsw.x,dy=e.clientY-lsw.y;
+ if(!lz&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))lstep(dx>0?1:-1);else if(Math.abs(dx)<6&&Math.abs(dy)<6&&Date.now()-lsw.t<300&&e.detail>=2){lz=lz?0:1;lfit()}lsw=null});
+$('lv').addEventListener('dblclick',()=>{lz=lz?0:1;lfit()});
+addEventListener('keydown',e=>{if(!$('loupe').classList.contains('on'))return;const it=LIB[lcur];if(!it)return;
+ const k=e.key.toLowerCase();let h=1;
+ if(k==='arrowleft')lstep(1);else if(k==='arrowright')lstep(-1);else if(k==='escape')closeLoupe();
+ else if(/^[0-5]$/.test(k)){rate(it,{s:+k});linfo(it)}else if(k==='p'){rate(it,{p:it.r.p===1?0:1});linfo(it)}else if(k==='x'){rate(it,{p:it.r.p===-1?0:-1});linfo(it)}
+ else if(k==='e'){$('led').click()}else if(k==='z'){lz=lz?0:1;lfit()}else h=0;
+ if(h){e.preventDefault();e.stopImmediatePropagation()}},true);
 }
 </script>
 </body>
