@@ -1017,6 +1017,11 @@ addEventListener('keydown',e=>{if(!$('loupe').classList.contains('on'))return;co
  else if(/^[0-5]$/.test(k)){rate(it,{s:+k});linfo(it)}else if(k==='p'){rate(it,{p:it.r.p===1?0:1});linfo(it)}else if(k==='x'){rate(it,{p:it.r.p===-1?0:-1});linfo(it)}
  else if(k==='e'){$('led').click()}else if(k==='z'){lz=lz?0:1;lfit()}else h=0;
  if(h){e.preventDefault();e.stopImmediatePropagation()}},true);
+
+/* فتح باستخدام (Chrome على الماك) */
+if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(!p.files||!p.files.length)return;
+ const fs=(await Promise.all(p.files.map(h=>h.getFile().catch(()=>null)))).filter(Boolean);if(!fs.length)return;
+ if(fs.length===1){setTab('ed');addFiles(fs)}else{setTab('lib');libAdd(fs)}});
 }
 </script>
 </body>
