@@ -1,8 +1,8 @@
 // يحفظ كل ملفات التطبيق داخل الجهاز عشان يشتغل بدون إنترنت
 // غيّر رقم الإصدار مع كل تحديث
-const VERSION='1.5.0';
+const VERSION='1.6.0';
 const V='rawlab-'+VERSION;
-const FILES=['./','index.html','manifest.json','lib/index.js','lib/worker.js','lib/libraw.wasm',
+const FILES=['./','index.html','i18n.js','i18n-dict.js','manifest.json','lib/index.js','lib/worker.js','lib/libraw.wasm',
  'lib/ort/ort.wasm.min.js','lib/ort/ort-wasm-simd-threaded.mjs','lib/ort/ort-wasm-simd-threaded.wasm','models/u2netp.js',
  'icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
  ...['arabic','latin'].flatMap(s=>[400,600,700].map(w=>`fonts/ibm-plex-sans-arabic-${s}-${w}-normal.woff2`))];

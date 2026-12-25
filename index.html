@@ -6,6 +6,8 @@
 <title>Falcon Raw</title>
 <meta name="claude:search" content="محرر صور RAW للمصورين على التابلت بأسلوب Camera Raw و Lightroom: يفتح ملفات CR2 و CR3 و NEF و ARW و DNG و RAF من الهارد، ويعدّل التعريض والتباين والإضاءات والظلال والأبيض والأسود وحرارة اللون والصبغة والوضوح وإزالة الضباب والحيوية والتشبع، مع منحنى، وخلّاط ألوان HSL، وحدّة وتقليل نويز، وفنييت، وقص وتعديل ميلان، ومقارنة قبل وبعد، وهستوغرام. يشتغل على عدة صور مع نسخ الإعدادات وتصدير JPG. واجهة داكنة عربية.">
 <link rel="manifest" href="manifest.json">
+<script src="i18n-dict.js"></script>
+<script src="i18n.js"></script>
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +38,8 @@ select,input[type=text],input[type=number]{background:#151617;border:1px solid v
 header{display:flex;gap:6px;align-items:center;padding:7px 10px;background:#0b0b0c;border-bottom:1px solid var(--ln);overflow-x:auto}
 header h1{font-size:16px;margin:0 0 0 6px;white-space:nowrap;display:flex;gap:7px;align-items:center}
 header h1 img{width:30px;height:30px;border-radius:8px}
+header>*,.tools>*{flex:none}.tools{display:contents}
+#lang{background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:34px;padding:0 6px;font-size:13px}
 .sp{flex:1}
 #app{position:relative}
 .tabs{display:flex;background:#1b1c1e;border-radius:9px;padding:2px;gap:2px;flex:none}
@@ -110,7 +114,7 @@ summary::-webkit-details-marker{display:none}
 .grp{font-size:11px;color:var(--mu);margin:8px 0 2px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .row>button{flex:1}
-.seg{display:flex;background:#151617;border-radius:8px;padding:2px;gap:2px}
+.seg{display:flex;background:#151617;border-radius:8px;padding:2px;gap:2px}.seg.asp{flex-wrap:wrap}.cust input[type=number]{direction:ltr;background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:36px;padding:0 10px;color:inherit;width:100%;font:inherit}#xPre{flex-wrap:wrap;gap:6px}#xPre button{flex:1 0 auto;font-size:12px;direction:ltr}.smart{width:100%;margin-bottom:8px;min-height:42px;font-weight:700;background:linear-gradient(90deg,#e8b04a,#f3d27a);color:#1a1205}.seg.asp button{flex:1 0 auto}
 .seg button{flex:1;border:0;background:none;min-height:32px;padding:0 4px;font-size:12px}
 #lFilt button{flex:none;padding:0 9px;white-space:nowrap}
 .plist{display:flex;flex-wrap:wrap;gap:6px}.plist .pr{display:flex;align-items:center;background:var(--p2);border:1px solid var(--ln);border-radius:8px}.plist .pr button{border:0;background:none;min-height:34px;padding:0 10px;font-size:13px}.plist .pr .x{color:var(--mu);padding:0 8px}.plist .pr.mine{border-color:#6b5a2e}
@@ -146,11 +150,29 @@ summary::-webkit-details-marker{display:none}
 #ver{font-size:11px;color:var(--mu);border:0;background:none;min-height:30px;padding:0 6px}
 #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#000e;padding:8px 16px;border-radius:20px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
+@media(max-width:640px){
+ header{flex-wrap:wrap;overflow:visible;row-gap:6px;padding:6px 8px}
+ header h1{font-size:15px}header h1 img{width:26px;height:26px}
+ .tools{display:flex;gap:6px;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ .tools::-webkit-scrollbar{display:none}.tools .sp{display:none}
+ .tools button{min-height:40px;padding:0 12px}
+ body.lib .tools{display:none}
+ #lang{margin-inline-start:auto}
+}
 @media(max-width:860px){
  #mid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,46%)}
  aside{border:0;border-top:1px solid var(--ln)}
  #histo{height:80px}
  header button{padding:0 8px}
+}
+
+.tools button{display:inline-flex;align-items:center;gap:6px}.tools button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){
+ #ver{display:none}
+ #lang{min-height:30px;font-size:12px;padding:0 2px;max-width:92px}
+ .tools button{flex-direction:column;justify-content:center;gap:3px;font-size:11px;min-height:54px;padding:4px 10px;line-height:1.1}
+ .tools button svg{width:20px;height:20px}
+ #histo{height:56px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -161,6 +183,8 @@ summary::-webkit-details-marker{display:none}
  <h1><img src="icons/icon-192.png" alt="">Falcon Raw</h1>
  <button id="ver" title="اضغط عشان تتأكد من التحديثات"></button>
  <div class="tabs"><button id="tLib">المستعرض</button><button id="tEd" class="on">المحرر</button></div>
+ <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+ <div class="tools">
  <button class="ed pri" id="bOpen">فتح صور</button>
  <button class="ed" id="bBA" title="قبل / بعد (\)">قبل/بعد</button>
  <button class="ed" id="bMask" title="تعديل موضعي: الهدف، السماء، الخلفية، مدرّج، دائري، فرشاة (M)">ماسك</button>
@@ -174,6 +198,7 @@ summary::-webkit-details-marker{display:none}
  <button class="ed" id="bPaste">لصق</button>
  <button class="ed" id="bSync" title="طبّق إعدادات هذي الصورة على الصور المحددة">مزامنة</button>
  <button class="ed pri" id="bExport">تصدير</button>
+ </div>
 </header>
 
 <div id="mid">
@@ -209,6 +234,8 @@ summary::-webkit-details-marker{display:none}
      <button data-t="subject"><i style="background:#ff5d5d"></i>الهدف / الشخص</button>
      <button data-t="sky"><i style="background:#4aa3ff"></i>السماء</button>
      <button data-t="bg"><i style="background:#ffb02e"></i>الخلفية</button>
+     <button data-t="ground"><i style="background:#b08a55"></i>الأرض</button>
+     <button data-t="obj"><i style="background:#2ee6c8"></i>👆 حدّد أي شي بالضغط</button>
      <button data-t="linear"><i style="background:#45d483"></i>فلتر مدرّج</button>
      <button data-t="radial"><i style="background:#c57bff"></i>فلتر دائري</button>
      <button data-t="brush"><i style="background:#ff7ad1"></i>فرشاة</button>
@@ -237,7 +264,9 @@ summary::-webkit-details-marker{display:none}
   </div>
   <div id="gPanel">
   <div style="padding:10px 12px;display:grid;gap:8px;border-bottom:1px solid var(--ln)">
+   <button id="bSmart" class="pri smart">✨ تعديل ذكي بالذكاء الاصطناعي</button>
    <div class="row"><button id="bAuto">تلقائي</button><button id="bBW">أبيض وأسود</button><button id="bReset">إعادة ضبط</button></div>
+   <div class="row"><button id="bFrom">خذ التعديل من صورة ثانية</button><button id="bPrev">زي الصورة السابقة</button></div>
   </div>
   <details open><summary>الإعدادات الجاهزة</summary><div class="sec">
    <div class="plist" id="pList"></div>
@@ -259,8 +288,10 @@ summary::-webkit-details-marker{display:none}
   <details><summary>التأثيرات</summary><div class="sec" id="sFx"></div></details>
   <details id="cropSec"><summary>القص والميلان</summary><div class="sec">
    <div class="grp">النسبة</div>
-   <div class="seg" id="asp"><button data-a="0" class="on">حرة</button><button data-a="-1">الأصلية</button><button data-a="1">1:1</button><button data-a="0.8">4:5</button><button data-a="1.5">3:2</button><button data-a="1.7778">16:9</button><button data-a="0.5625">9:16</button></div>
+   <div class="seg asp" id="asp"><button data-a="0" class="on">حرة</button><button data-a="-1">الأصلية</button><button data-a="1">مربع 1:1</button><button data-a="0.8">بوست 4:5</button><button data-a="0.5625">ستوري 9:16</button><button data-a="1.7778">يوتيوب 16:9</button><button data-a="1.5">3:2</button><button data-a="1.3333">4:3</button><button data-a="1.25">5:4</button></div>
+   <div class="row"><button id="cropSwap" title="X">⇄ طولي / عرضي</button><button id="cropLevel" title="L">📐 عدّل الأفق</button><button id="cropAuto">⚡ ميلان تلقائي</button></div>
    <div class="sl"><span data-k="angle">الميلان <small>Angle</small></span><output id="o_angle">0</output><input type="range" id="r_angle" min="-45" max="45" step="0.1" value="0"></div>
+   <p class="hint">اسحب الزوايا أو الأطراف لتغيير القص، واسحب داخل الإطار عشان تحركه، واسحب برّا الإطار عشان تدوّر الصورة. زر Enter = تم، وزر Esc = إلغاء.</p>
    <div class="row"><button id="rot">تدوير 90°</button><button id="cropRst">إلغاء القص</button><button id="cropDone" class="pri">تم</button></div>
   </div></details>
   </div>
@@ -272,7 +303,7 @@ summary::-webkit-details-marker{display:none}
  <div id="lbar">
   <button class="pri" id="lDir">فتح مجلد</button>
   <button id="lFiles">اختر صور</button>
-  <div class="seg" id="lFilt" style="flex-wrap:nowrap"><button data-f="all" class="on">الكل</button><button data-f="pick">⚑ المختارة</button><button data-f="s1">١★+</button><button data-f="s3">٣★+</button><button data-f="s5">٥★</button><button data-f="nrej">بدون المرفوضة</button></div>
+  <div class="seg" id="lFilt" style="flex-wrap:nowrap"><button data-f="all" class="on">الكل</button><button data-f="pick">⚑ المختارة</button><button data-f="s1">1★+</button><button data-f="s3">3★+</button><button data-f="s5">5★</button><button data-f="nrej">بدون المرفوضة</button></div>
   <select id="lSort" aria-label="الترتيب"><option value="name">بالاسم</option><option value="date">بتاريخ التصوير</option><option value="rate">بالتقييم</option><option value="sharp">بالحدّة (الحادة أول)</option></select>
   <label style="display:flex;align-items:center;gap:6px;color:var(--mu);font-size:13px">الحجم <input type="range" id="lSize" min="110" max="420" value="190" style="width:90px;direction:ltr;accent-color:var(--acc)"></label>
   <span class="sp"></span>
@@ -307,7 +338,18 @@ summary::-webkit-details-marker{display:none}
  <label>أي صور؟<select id="xWhich"><option value="cur">الصورة الحالية</option><option value="sel">الصور المحددة</option><option value="all">كل الصور</option></select></label>
  <div class="row">
   <label style="flex:1">الصيغة<select id="xFmt"><option value="jpeg">JPG</option><option value="png">PNG</option></select></label>
-  <label style="flex:1">المقاس<select id="xSize"><option value="0">الحجم الكامل</option><option value="4096">4096 بكسل (طباعة)</option><option value="2048">2048 بكسل (نت)</option><option value="1080w">إنستقرام: عرض 1080</option><option value="ig">إنستقرام بوست 4:5 (1080×1350) بإطار</option><option value="sq">إنستقرام مربع (1080×1080) بإطار</option><option value="story">ستوري / ريلز (1080×1920) بإطار</option><option value="yt">يوتيوب 4K (3840 بكسل)</option></select></label>
+  <label style="flex:1">المقاس<select id="xSize"><option value="0">الحجم الكامل</option><option value="4096">4096 بكسل (طباعة)</option><option value="2048">2048 بكسل (نت)</option><option value="1080w">إنستقرام: عرض 1080</option><option value="ig">إنستقرام بوست 4:5 (1080×1350) بإطار</option><option value="sq">إنستقرام مربع (1080×1080) بإطار</option><option value="story">ستوري / ريلز (1080×1920) بإطار</option><option value="yt">يوتيوب 4K (3840 بكسل)</option><option value="custom">🏆 مسابقة / مقاس تختاره أنت</option></select></label>
+ </div>
+ <div id="xCust" class="cust" style="display:none">
+  <div class="row">
+   <label style="flex:1">الضلع الأطول (بكسل)<input type="number" id="xLong" min="200" max="20000" step="100" value="3000" inputmode="numeric"></label>
+   <label style="flex:1">أكبر حجم للملف (MB)<input type="number" id="xMB" min="0" max="100" step="0.1" value="2" inputmode="decimal"></label>
+   <label style="flex:1">الدقة DPI<select id="xDPI"><option value="72">72</option><option value="240">240</option><option value="300" selected>300</option></select></label>
+  </div>
+  <div class="row" id="xPre">
+   <button data-l="1920" data-m="1">1920 · 1MB</button><button data-l="2048" data-m="2">2048 · 2MB</button><button data-l="3000" data-m="3">3000 · 3MB</button><button data-l="3840" data-m="5">3840 · 5MB</button><button data-l="0" data-m="0">كامل · بدون حد</button>
+  </div>
+  <div class="grp" style="padding:0">اكتب الشروط اللي تطلبها المسابقة. إذا الملف طلع أكبر من الحد، التطبيق ينزّل الجودة بنفسه لين يصير تحت الحد. خلّ الحجم 0 إذا ما في حد.</div>
  </div>
  <label id="xFrameL" style="display:none">لون الإطار<select id="xFrame"><option value="#ffffff">أبيض</option><option value="#000000">أسود</option><option value="#1e1f21">رمادي غامق</option></select></label>
  <label class="chk"><input type="checkbox" id="xWm"> حط علامة مائية (شعارك أو اسمك)</label>
@@ -322,12 +364,20 @@ summary::-webkit-details-marker{display:none}
   </div>
   <input type="file" id="xWmIn" accept="image/png,image/*" hidden>
  </div>
- <label>الجودة <input type="range" id="xQ" min="50" max="100" value="92" style="direction:ltr;accent-color:var(--acc)"></label>
+ <label>الجودة <output id="xQo">92</output><input type="range" id="xQ" min="50" max="100" value="92" style="direction:ltr;accent-color:var(--acc)"></label>
  <div class="row"><button class="pri" id="xGo">ابدأ التصدير</button><button data-close>إغلاق</button></div>
  <progress id="xP" value="0" max="1" style="width:100%;display:none;accent-color:var(--acc)"></progress>
  <div id="out"></div>
 </div></div>
 
+<div class="dlg" id="dFrom"><div>
+ <h3>خذ التعديل من صورة ثانية</h3>
+ <p style="margin:0;color:var(--mu);font-size:13px">اختر الصورة اللي عاجبك تعديلها، وينتقل نفس التعديل للصورة اللي مفتوحة الحين.</p>
+ <label class="chk"><input type="checkbox" id="fMasks"> مع الماسكات (السماء، الهدف، الفلاتر…)</label>
+ <label class="chk"><input type="checkbox" id="fCrop"> مع القص والتدوير</label>
+ <div id="fGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px"></div>
+ <div class="row"><button data-close>إغلاق</button></div>
+</div></div>
 <div id="toast"></div>
 <div id="upd"><span>في تحديث جديد للتطبيق</span><button class="pri" id="updGo">حدّث الحين</button><button id="updNo" onclick="this.parentElement.style.display='none'">بعدين</button></div>
 
@@ -543,8 +593,8 @@ function detail(out,w,h,s){const amt=s.shp/100*1.2,nr=s.nr/100;if(!amt&&!nr)retu
 const MADJ=[{g:'توازن الأبيض'},{k:'temp',n:'الحرارة',e:'Temp',cls:'temp'},{k:'tint',n:'الصبغة',e:'Tint',cls:'tint'},{g:'الإضاءة'},
  {k:'exp',n:'التعريض',e:'Exposure',min:-4,max:4,step:.05},{k:'con',n:'التباين',e:'Contrast'},{k:'hi',n:'الإضاءات العالية',e:'Highlights'},{k:'sh',n:'الظلال',e:'Shadows'},
  {k:'wh',n:'الأبيض',e:'Whites'},{k:'bk',n:'الأسود',e:'Blacks'},{g:'الحضور'},{k:'tex',n:'الملمس',e:'Texture'},{k:'cla',n:'الوضوح',e:'Clarity'},{k:'dhz',n:'إزالة الضباب',e:'Dehaze'},{k:'sat',n:'التشبع',e:'Saturation'}];
-const MTYPES={subject:['الهدف','#ff5d5d'],bg:['الخلفية','#ffb02e'],sky:['السماء','#4aa3ff'],linear:['مدرّج','#45d483'],radial:['دائري','#c57bff'],brush:['فرشاة','#ff7ad1']};
-const AI_TYPES={subject:'subject',bg:'subject',sky:'sky'};
+const MTYPES={subject:['الهدف','#ff5d5d'],bg:['الخلفية','#ffb02e'],sky:['السماء','#4aa3ff'],ground:['الأرض','#b08a55'],obj:['شي محدد','#2ee6c8'],linear:['مدرّج','#45d483'],radial:['دائري','#c57bff'],brush:['فرشاة','#ff7ad1']};
+const AI_TYPES={subject:'subject',bg:'subject',sky:'sky',ground:'sky'};
 function newMask(type){const a={};MADJ.forEach(d=>d.k&&(a[d.k]=0));const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,on:true,inv:false,amt:100,a,strokes:[]};
  if(type==='linear')m.g={x0:.5,y0:.05,x1:.5,y1:.5};if(type==='radial')m.g={cx:.5,cy:.5,rx:.22,ry:.16,a:0,f:.5};return m}
 function samp(map,u,v){const x=clamp(u*map.w-.5,0,map.w-1.001),y=clamp(v*map.h-.5,0,map.h-1.001),x0=x|0,y0=y|0,fx=x-x0,fy=y-y0,i=y0*map.w+x0,d=map.d;
@@ -554,7 +604,8 @@ function mw(m,x,y,w,h){const u=(x+.5)/w,v=(y+.5)/h;let b=0;
   case 'linear':{const t=((u-m.x0)*m.dx+(v*m.asp-m.y0)*m.dy)*m.il2;b=1-sstep(0,1,t);break}
   case 'radial':{const dx=u-m.cx,dy=v*m.asp-m.cy,px=(dx*m.c+dy*m.s)/m.rx,py=(-dx*m.s+dy*m.c)/m.ry,d=Math.sqrt(px*px+py*py);b=1-sstep(1-m.f,1,d);break}
   case 'subject':case 'sky':b=m.map?samp(m.map,u,v):0;break;
-  case 'bg':b=m.map?1-samp(m.map,u,v):0;break}
+  case 'bg':case 'ground':b=m.map?1-samp(m.map,u,v):0;break;
+  case 'obj':b=m.map?samp(m.map,u,v):0;break}
  if(m.inv)b=1-b;
  if(m.A){b+=samp(m.A,u,v);if(b>1)b=1}
  if(m.E)b*=1-samp(m.E,u,v);
@@ -566,6 +617,7 @@ function compileMasks(s,p,asp){if(!s.masks||!s.masks.length)return null;const ou
   if(m.type==='linear'){const g=m.g;c.x0=g.x0;c.y0=g.y0*asp;c.dx=g.x1-g.x0;c.dy=(g.y1-g.y0)*asp;c.il2=1/Math.max(1e-6,c.dx*c.dx+c.dy*c.dy)}
   if(m.type==='radial'){const g=m.g,a=g.a*Math.PI/180;c.cx=g.cx;c.cy=g.cy*asp;c.rx=Math.max(.005,g.rx);c.ry=Math.max(.005,g.ry);c.c=Math.cos(a);c.s=Math.sin(a);c.f=clamp(g.f,.02,1)}
   if(AI_TYPES[m.type])c.map=p.ai?.[AI_TYPES[m.type]]||null;
+  if(m.type==='obj')c.map=p.objs?.[m.id]?.map||null;
   const br=brushMaps(p,m,asp);if(br){c.A=br.A;c.E=br.E}
   out.push(c)}
  return out.length?out:null}
@@ -727,11 +779,7 @@ function change(fn){const p=photos[cur];if(!p)return;p.hist.push(clone(p.s));p.f
 /* presets */
 $('bReset').onclick=()=>change(s=>{const d=defaults();d.crop=s.crop;d.rot=s.rot;Object.assign(s,d)});
 $('bBW').onclick=()=>change(s=>s.bw=s.bw?0:1);
-$('bAuto').onclick=()=>{if(!PV)return;const {src}=PV,n=src.length/3,step=Math.max(1,(n/60000)|0),Ls=[];
- for(let i=0;i<n;i+=step){const k=i*3;Ls.push(.2126*G2L[src[k]]+.7152*G2L[src[k+1]]+.0722*G2L[src[k+2]])}Ls.sort((a,b)=>a-b);
- const q=p=>Ls[Math.min(Ls.length-1,(Ls.length*p)|0)],med=Math.max(1e-5,q(.5)),hi=q(.99),lo=q(.01);
- change(s=>{s.exp=+clamp(Math.log2(.18/med)*.75,-3,3).toFixed(2);const ev=Math.pow(2,s.exp),H=Math.pow(hi*ev,1/2.2),Lo=Math.pow(lo*ev,1/2.2);
-  s.hi=Math.round(clamp(-(H-.8)*120,-80,0));s.sh=Math.round(clamp((.25-Lo)*120,0,60));s.wh=Math.round(clamp((.95-H)*60,-30,40));s.bk=Math.round(clamp(-(Lo-.02)*200,-30,20));s.con=10;s.vib=15});toast('تم الضبط التلقائي')};
+$('bAuto').onclick=()=>{if(!PV)return;change(s=>{autoVals(s)});toast('تم الضبط التلقائي')};
 
 /* before/after */
 function setBefore(v){before=v;$('bBA').classList.toggle('on',v);$('tag').style.display=v?'block':'none';render()}
@@ -739,6 +787,10 @@ $('bBA').onclick=()=>setBefore(!before);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
  else if(e.key==='\\')setBefore(!before);else if(e.key.toLowerCase()==='c'&&!e.ctrlKey&&!e.metaKey)toggleCrop();
+  else if(cropMode&&e.key==='Enter')toggleCrop();
+  else if(cropMode&&e.key==='Escape'){if(cropSnap){const p=photos[cur];p.s=clone(cropSnap);cropSnap=null}toggleCrop();syncUI();render()}
+  else if(cropMode&&e.key.toLowerCase()==='x')$('cropSwap').click();
+  else if(cropMode&&e.key.toLowerCase()==='l')$('cropLevel').click();
  else if(e.key.toLowerCase()==='z')toggleZoom();else if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey)$('bMask').click();
  else if(e.key==='ArrowRight'&&e.target.type!=='range')select(cur-1);else if(e.key==='ArrowLeft'&&e.target.type!=='range')select(cur+1)});
 
@@ -755,7 +807,7 @@ vw.addEventListener('pointerdown',e=>{if(!PV||e.target.closest('#welcome'))retur
  if(zoom){drag={pan:1,sx:e.clientX,sy:e.clientY,px:panX,py:panY};return}
  drag={ba:1};setBefore(true)});
 vw.addEventListener('pointermove',e=>{if(maskMode)brushCursor(e);if(!drag)return;if(drag.mask){maskMove(vpt(e),e);return}if(drag.pan){panX=drag.px+e.clientX-drag.sx;panY=drag.py+e.clientY-drag.sy;layout()}else if(drag.crop)cropMove(vpt(e))});
-const vup=()=>{if(drag?.mask){maskUp();drag=null;return}if(drag?.ba)setBefore(false);if(drag?.crop){const p=photos[cur];p.hist.push(drag.snap);p.fut=[];save()}drag=null};
+const vup=()=>{if(drag?.mask){maskUp();drag=null;return}if(drag?.ba)setBefore(false);if(drag?.crop){if(drag.mode==='level')levelUp();const p=photos[cur];p.hist.push(drag.snap);p.fut=[];save();if(drag.mode==='rot'){drag=null;drawOverlay()}}drag=null};
 vw.addEventListener('pointerup',vup);vw.addEventListener('pointercancel',vup);
 vw.addEventListener('dblclick',()=>{if(!cropMode)toggleZoom()});
 // display-normalized <-> source-normalized coordinates
@@ -770,23 +822,61 @@ function pickWB(p){const s=S();// map display point back to preview pixel (no cr
  change(s=>{s.temp=Math.round(clamp(T*100,-100,100));s.tint=Math.round(clamp(Ti*100,-100,100))});toast('تم ضبط توازن الأبيض')}
 
 /* crop mode */
-function toggleCrop(){if(!PV)return;if(!cropMode&&maskMode)setMaskMode(false);cropMode=!cropMode;$('bCrop').classList.toggle('on',cropMode);if(cropMode){$('cropSec').open=true;zoom=0;$('bZoom').classList.remove('on')}compose()}
+let levelMode=false,cropSnap=null;
+function toggleCrop(){if(!PV)return;if(!cropMode&&maskMode)setMaskMode(false);cropMode=!cropMode;$('bCrop').classList.toggle('on',cropMode);levelMode=false;$('cropLevel').classList.remove('on');if(cropMode){cropSnap=clone(S());$('cropSec').open=true;zoom=0;$('bZoom').classList.remove('on')}compose()}
 $('bCrop').onclick=toggleCrop;$('cropDone').onclick=()=>{if(cropMode)toggleCrop()};
-function drawOverlay(){octx.clearRect(0,0,ovl.width,ovl.height);if(!cropMode){drawMaskOverlay();return}const c=S().crop,W=ovl.width,H=ovl.height,x=c.x*W,y=c.y*H,w=c.w*W,h=c.h*H;
- octx.fillStyle='#000a';octx.fillRect(0,0,W,H);octx.clearRect(x,y,w,h);octx.strokeStyle='#fff';octx.lineWidth=Math.max(1,W/600);octx.strokeRect(x,y,w,h);
- octx.strokeStyle='#ffffff66';for(let i=1;i<3;i++){octx.beginPath();octx.moveTo(x+w*i/3,y);octx.lineTo(x+w*i/3,y+h);octx.moveTo(x,y+h*i/3);octx.lineTo(x+w,y+h*i/3);octx.stroke()}
- octx.fillStyle='#fff';const hs=Math.max(8,W/60);[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].forEach(([a,b])=>octx.fillRect(a-hs/2,b-hs/2,hs,hs))}
-function aspectN(){const a=S().crop.asp,g=geom({...S(),crop:{x:0,y:0,w:1,h:1,a:0}},PV.w,PV.h);if(!a)return 0;const r=a===-1?PV.w/PV.h*(S().rot%2?PV.h*PV.h/(PV.w*PV.w):1):a;return r*g.H/g.W}// in normalized units w/h
-function cropDown(p,e){const c=S().crop,r=disp.getBoundingClientRect(),tol=28/r.width,tolY=28/r.height;const corners=[[c.x,c.y,'tl'],[c.x+c.w,c.y,'tr'],[c.x,c.y+c.h,'bl'],[c.x+c.w,c.y+c.h,'br']];
- const hit=corners.find(([x,y])=>Math.abs(p.x-x)<tol&&Math.abs(p.y-y)<tolY);
- drag={crop:1,snap:clone(S()),p0:p,c0:{...c},mode:hit?hit[2]:(p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h)?'move':'new'}}
-function cropMove(p){const c=S().crop,c0=drag.c0,dx=p.x-drag.p0.x,dy=p.y-drag.p0.y,an=aspectN();
+function drawOverlay(){octx.clearRect(0,0,ovl.width,ovl.height);if(!cropMode){drawMaskOverlay();return}const c=S().crop,W=ovl.width,H=ovl.height,x=c.x*W,y=c.y*H,w=c.w*W,h=c.h*H,lw=Math.max(1,W/600);
+ octx.fillStyle='#000a';octx.fillRect(0,0,W,H);octx.clearRect(x,y,w,h);octx.strokeStyle='#fff';octx.lineWidth=lw;octx.strokeRect(x,y,w,h);
+ const n=drag?.mode==='rot'?8:3;octx.strokeStyle=n>3?'#ffffff40':'#ffffff66';octx.beginPath();for(let i=1;i<n;i++){octx.moveTo(x+w*i/n,y);octx.lineTo(x+w*i/n,y+h);octx.moveTo(x,y+h*i/n);octx.lineTo(x+w,y+h*i/n)}octx.stroke();
+ const L=Math.min(Math.max(14,W/28),w/3,h/3),t=lw*3.5;octx.strokeStyle='#fff';octx.lineWidth=t;octx.beginPath();
+ [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([a,b,sx,sy])=>{octx.moveTo(a,b+sy*L);octx.lineTo(a,b);octx.lineTo(a+sx*L,b)});
+ const m=L*.7;octx.moveTo(x+w/2-m/2,y);octx.lineTo(x+w/2+m/2,y);octx.moveTo(x+w/2-m/2,y+h);octx.lineTo(x+w/2+m/2,y+h);octx.moveTo(x,y+h/2-m/2);octx.lineTo(x,y+h/2+m/2);octx.moveTo(x+w,y+h/2-m/2);octx.lineTo(x+w,y+h/2+m/2);octx.stroke();
+ if(drag?.mode==='level'&&drag.p1){octx.strokeStyle='#e8b04a';octx.lineWidth=lw*2;octx.setLineDash([lw*6,lw*4]);octx.beginPath();octx.moveTo(drag.p0.x*W,drag.p0.y*H);octx.lineTo(drag.p1.x*W,drag.p1.y*H);octx.stroke();octx.setLineDash([])}}
+function aspectN(){const a=S().crop.asp,g=geom({...S(),crop:{x:0,y:0,w:1,h:1,a:0}},PV.w,PV.h);if(!a)return 0;const r=a===-1?PV.w/PV.h*(S().rot%2?PV.h*PV.h/(PV.w*PV.w):1):a;const q=S().crop.pt?1/r:r;return q*g.H/g.W}// in normalized units w/h
+function cropHit(p){const c=S().crop,r=disp.getBoundingClientRect(),tx=Math.max(22,r.width*.03)/r.width,ty=Math.max(22,r.height*.03)/r.height;
+ const corners=[[c.x,c.y,'tl'],[c.x+c.w,c.y,'tr'],[c.x,c.y+c.h,'bl'],[c.x+c.w,c.y+c.h,'br']];const k=corners.find(([x,y])=>Math.abs(p.x-x)<tx&&Math.abs(p.y-y)<ty);if(k)return k[2];
+ const inY=p.y>c.y&&p.y<c.y+c.h,inX=p.x>c.x&&p.x<c.x+c.w;
+ if(inY&&Math.abs(p.x-c.x)<tx)return'l';if(inY&&Math.abs(p.x-c.x-c.w)<tx)return'r';if(inX&&Math.abs(p.y-c.y)<ty)return't';if(inX&&Math.abs(p.y-c.y-c.h)<ty)return'b';
+ return inX&&inY?'move':'rot'}
+const CUR={tl:'nwse-resize',br:'nwse-resize',tr:'nesw-resize',bl:'nesw-resize',l:'ew-resize',r:'ew-resize',t:'ns-resize',b:'ns-resize',move:'move',rot:'alias'};
+function cropDown(p,e){const c=S().crop;
+ if(levelMode){drag={crop:1,snap:clone(S()),p0:p,mode:'level'};return}
+ const mode=cropHit(p),r=disp.getBoundingClientRect();
+ drag={crop:1,snap:clone(S()),p0:p,c0:{...c},mode,a0:c.a,asp:r.width/r.height,ang0:Math.atan2((p.y-c.y-c.h/2),(p.x-c.x-c.w/2)*r.width/r.height)}}
+function cropMove(p){const c=S().crop,c0=drag.c0,an=aspectN();let dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;
+ if(drag.mode==='level'){drag.p1=p;drawOverlay();return}
+ if(drag.mode==='rot'){const ang=Math.atan2((p.y-c0.y-c0.h/2),(p.x-c0.x-c0.w/2)*drag.asp);let a=drag.a0+(ang-drag.ang0)*180/Math.PI;a=Math.round(clamp(a,-45,45)*10)/10;c.a=a;ra.value=a;$('o_angle').textContent=a;compose();return}
  if(drag.mode==='move'){c.x=clamp(c0.x+dx,0,1-c0.w);c.y=clamp(c0.y+dy,0,1-c0.h)}
- else{let x0,y0,x1,y1;if(drag.mode==='new'){x0=drag.p0.x;y0=drag.p0.y;x1=p.x;y1=p.y}else{x0=drag.mode.includes('l')?c0.x+c0.w:c0.x;y0=drag.mode.includes('t')?c0.y+c0.h:c0.y;x1=clamp((drag.mode.includes('l')?c0.x:c0.x+c0.w)+dx,0,1);y1=clamp((drag.mode.includes('t')?c0.y:c0.y+c0.h)+dy,0,1)}
-  x1=clamp(x1,0,1);y1=clamp(y1,0,1);let w=Math.abs(x1-x0),h=Math.abs(y1-y0);if(an){if(w/h>an)w=h*an;else h=w/an}
-  w=Math.max(.03,w);h=Math.max(.03,h);c.x=clamp(x1<x0?x0-w:x0,0,1-w);c.y=clamp(y1<y0?y0-h:y0,0,1-h);c.w=Math.min(w,1);c.h=Math.min(h,1)}
+ else if(drag.mode.length===1){const m=drag.mode;let x0=c0.x,y0=c0.y,x1=c0.x+c0.w,y1=c0.y+c0.h;
+  if(m==='l')x0=clamp(x0+dx,0,x1-.03);if(m==='r')x1=clamp(x1+dx,x0+.03,1);if(m==='t')y0=clamp(y0+dy,0,y1-.03);if(m==='b')y1=clamp(y1+dy,y0+.03,1);
+  let w=x1-x0,h=y1-y0;
+  if(an){const cx=c0.x+c0.w/2,cy=c0.y+c0.h/2;
+   if(m==='l'||m==='r'){h=w/an;if(h>1){h=1;w=h*an}h=Math.min(h,2*Math.min(cy,1-cy)>=h?h:h);y0=clamp(cy-h/2,0,1-h);if(m==='l')x0=x1-w;else x1=x0+w}
+   else{w=h*an;if(w>1){w=1;h=w/an}x0=clamp(cx-w/2,0,1-w);if(m==='t')y0=y1-h;else y1=y0+h}}
+  c.x=x0;c.y=y0;c.w=w;c.h=h}
+ else{const m=drag.mode,x0=m.includes('l')?c0.x+c0.w:c0.x,y0=m.includes('t')?c0.y+c0.h:c0.y;
+  let x1=clamp((m.includes('l')?c0.x:c0.x+c0.w)+dx,0,1),y1=clamp((m.includes('t')?c0.y:c0.y+c0.h)+dy,0,1);let w=Math.abs(x1-x0),h=Math.abs(y1-y0);
+  if(an){if(w/h>an)w=h*an;else h=w/an;const mw=m.includes('l')?x0:1-x0,mh=m.includes('t')?y0:1-y0;if(w>mw){w=mw;h=w/an}if(h>mh){h=mh;w=h*an}}
+  w=Math.max(.03,w);h=Math.max(.03,h);c.x=clamp(m.includes('l')?x0-w:x0,0,1-w);c.y=clamp(m.includes('t')?y0-h:y0,0,1-h);c.w=Math.min(w,1);c.h=Math.min(h,1)}
  drawOverlay()}
-$('asp').onclick=e=>{const b=e.target.closest('button');if(!b||!S())return;change(s=>{s.crop.asp=+b.dataset.a;const an=aspectN();if(an){let w=1,h=1;if(w/h>an)w=h*an;else h=w/an;s.crop={...s.crop,x:(1-w)/2,y:(1-h)/2,w,h}}});if(!cropMode)toggleCrop()};
+function levelUp(){const d=drag;if(!d.p1)return;const r=disp.getBoundingClientRect(),vx=(d.p1.x-d.p0.x)*r.width,vy=(d.p1.y-d.p0.y)*r.height;if(Math.hypot(vx,vy)<20)return;
+ let deg=Math.atan2(vy,vx)*180/Math.PI;// make it relative to nearest horizontal or vertical
+ while(deg>45)deg-=90;while(deg<-45)deg+=90;const c=S().crop;c.a=Math.round(clamp(c.a-deg,-45,45)*10)/10;
+ levelMode=false;$('cropLevel').classList.remove('on');syncUI();compose();toast(T('تم تعديل الأفق')+' ('+c.a+'°)')}
+function fitAspect(s){const an=aspectN();if(an){let w=1,h=1;if(w/h>an)w=h*an;else h=w/an;s.crop={...s.crop,x:(1-w)/2,y:(1-h)/2,w,h}}}
+$('asp').onclick=e=>{const b=e.target.closest('button');if(!b||!S())return;change(s=>{s.crop.asp=+b.dataset.a;if(s.crop.asp===1)s.crop.pt=0;fitAspect(s)});if(!cropMode)toggleCrop()};
+$('cropSwap').onclick=()=>{if(!S())return;if(!S().crop.asp||S().crop.asp===1)return toast('اختر نسبة أول (مثلاً 3:2)');change(s=>{s.crop.pt=s.crop.pt?0:1;fitAspect(s)});if(!cropMode)toggleCrop()};
+$('cropLevel').onclick=()=>{if(!S())return;if(!cropMode)toggleCrop();levelMode=!levelMode;$('cropLevel').classList.toggle('on',levelMode);if(levelMode)toast('ارسم خط على الأفق أو على شي المفروض يكون مستقيم')};
+$('cropAuto').onclick=()=>{if(!S())return;const a=autoLevel();if(a==null)return toast('ما لقيت خطوط واضحة أعدّل عليها');change(s=>{s.crop.a=a});if(!cropMode)toggleCrop();toast(T('الميلان صار')+' '+a+'°')};
+function autoLevel(){// dominant near-horizontal/vertical edge direction from the preview
+ const src=canvasProc;if(!src)return null;const sc=Math.min(1,400/Math.max(src.width,src.height)),w=Math.round(src.width*sc),h=Math.round(src.height*sc);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;const bins=new Float32Array(181);let tot=0;
+ for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const i=yy*w+xx,gx=g[i+1]-g[i-1],gy=g[i+w]-g[i-w],m=gx*gx+gy*gy;if(m<900)continue;
+  let a=Math.atan2(gy,gx)*180/Math.PI+90;while(a>45)a-=90;while(a<-45)a+=90;if(Math.abs(a)>15)continue;const b=Math.round(a*4)+60;if(b>=0&&b<=120){bins[b]+=Math.sqrt(m);tot+=Math.sqrt(m)}}
+ if(!tot)return null;let best=60;for(let i=0;i<=120;i++)if(bins[i]>bins[best])best=i;
+ const sm=i=>bins[i-1]||0;const a=(best-60)/4;if(bins[best]<tot*.04)return null;return Math.round(clamp(-a,-15,15)*10)/10}
+vw.addEventListener('pointermove',e=>{if(!cropMode||drag||!S())return;vw.style.cursor=levelMode?'crosshair':CUR[cropHit(vpt(e))]||''});
 const ra=$('r_angle');ra.addEventListener('pointerdown',()=>{if(S())dragStart=clone(S());if(!cropMode)toggleCrop()});
 ra.addEventListener('input',()=>{if(!S())return;S().crop.a=+ra.value;$('o_angle').textContent=ra.value;compose()});
 ra.addEventListener('change',()=>{const p=photos[cur];if(!p)return;p.hist.push(dragStart||clone(p.s));dragStart=null;save()});
@@ -803,7 +893,7 @@ $('bMask').onclick=()=>{if(!S())return toast('افتح صورة أول');setMask
 $('mBack').onclick=()=>setMaskMode(false);
 $('mAdd').onclick=async e=>{const b=e.target.closest('button[data-t]');if(!b||!S())return;const t=b.dataset.t,m=newMask(t),p=photos[cur];
  const n=S().masks.filter(x=>x.type===t).length+1;m.name=MTYPES[t][0]+' '+n;
- if(t==='brush'){mtool='add'}else mtool='shape';
+ if(t==='brush'){mtool='add'}else mtool='shape';if(t==='obj')toast('اضغط على الشي اللي تبي تحدده في الصورة (شخص، طير، سيارة، جبل…)');
  showOv=true;change(s=>s.masks.push(m));selId=m.id;
  if(AI_TYPES[t]&&p.ai?.[AI_TYPES[t]]===undefined){busy(true,t==='sky'?'أدور على السماء…':'الذكاء الاصطناعي يحدد الهدف…');await tick();try{await ensureAI(p,PV,{masks:[m]})}finally{busy(false)}}
  if(t==='sky'&&!p.ai.sky){/* keep mask so user can brush it */}
@@ -861,6 +951,7 @@ function drawMaskOverlay(){if(!maskMode||!PV)return;const m=selMask();if(!m)retu
 function brushCursor(e){if(!maskMode||mtool==='shape'||!selMask()||drag?.mask)return;drawOverlay();const r=disp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*ovl.width,y=(e.clientY-r.top)/r.height*ovl.height,s=S(),rad=BR.r*PV.w*ovl.width/geom(s,PV.w,PV.h).cw;
  octx.strokeStyle='#fff';octx.lineWidth=Math.max(1.5,ovl.width/600);octx.beginPath();octx.arc(x,y,rad,0,7);octx.stroke();octx.strokeStyle='#fff8';octx.beginPath();octx.arc(x,y,rad*(1-BR.f),0,7);octx.stroke()}
 function maskDown(p,e){const m=selMask(),s=S(),[u,v]=xf(s,false).inv(p.x,p.y),asp=PV.h/PV.w,snap=clone(s);
+ if(m.type==='obj'&&mtool==='shape'){if(u<0||u>1||v<0||v>1)return;pickObject(m,u,v);return}
  if(mtool!=='shape'){if(m.strokes.length)brushMaps(photos[cur],m,asp);const st={e:mtool==='erase'?1:0,r:BR.r,f:BR.f,fl:BR.fl,pts:[[u,v]]};m.strokes.push(st);drag={mask:1,snap,st};paintTick();return}
  const r=disp.getBoundingClientRect(),X=xf(s,false),near=(uu,vv)=>{const [a,b]=X.fwd(uu,vv);return Math.hypot((a-p.x)*r.width,(b-p.y)*r.height)<34};
  let h=null;
@@ -934,17 +1025,18 @@ $('xGo').onclick=async()=>{save();const which=$('xWhich').value,list=which==='cu
   fx.save();fx.translate(L.ox,L.oy);fx.beginPath();fx.rect(0,0,L.pw,L.ph);fx.clip();drawFinal(fx,pc,p.s,im.w,im.h,sc);fx.restore();
   if($('xWm').checked)drawWm(fx,{x:L.ox,y:L.oy,w:L.pw,h:L.ph});
   pc.width=pc.height=1;
-  const fmt=$('xFmt').value,blob=await new Promise(r=>fc.toBlob(r,'image/'+fmt,$('xQ').value/100));fc.width=fc.height=1;
+  const fmt=$('xFmt').value,cust=$('xSize').value==='custom',maxB=cust&&fmt==='jpeg'?(+$('xMB').value||0)*1048576:0;
+  let blob=await encodeFit(fc,fmt,$('xQ').value/100,maxB);if(cust&&fmt==='jpeg')blob=await setDPI(blob,+$('xDPI').value);const dims=fc.width+'×'+fc.height;fc.width=fc.height=1;
   const name=p.file.name.replace(/\.[^.]+$/,'')+(fmt==='jpeg'?'.jpg':'.png');
   let saved=false;if(dl){try{await dl.save({filename:name,data:blob});saved=true}catch{}}
-  if(!saved)links.push({name,blob,url:URL.createObjectURL(blob)});
+  if(!saved)links.push({name,blob,dims,url:URL.createObjectURL(blob)});else toast(name+' · '+dims+' · '+fmtMB(blob.size));
  }catch(e){console.error(e);toast('فشل تصدير '+p.file.name)}P.value=(n+1)/list.length}
  $('xGo').disabled=false;
  if(links.length){
   const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File([links[0].blob],links[0].name,{type:links[0].blob.type})]}));
   $('out').innerHTML=(canShare?`<button class="pri" id="xShare">حفظ الصور (${links.length}) ← اختر «حفظ في الملفات» وحدد الهارد</button>`:'')+
    '<p style="margin:0;color:var(--mu)">أو اضغط ضغطة طويلة على أي صورة واختر «حفظ الصورة»، أو استعمل زر «تنزيل».</p>'+
-   links.map(l=>`<div><img alt="" src="${l.url}"><div class="row" style="align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--mu);direction:ltr">${esc(l.name)}</span><a href="${l.url}" download="${esc(l.name)}" style="color:var(--acc)">تنزيل</a></div></div>`).join('');
+   links.map(l=>`<div><img alt="" src="${l.url}"><div class="row" style="align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--mu);direction:ltr">${esc(l.name)} · ${l.dims} · ${fmtMB(l.blob.size)}</span><a href="${l.url}" download="${esc(l.name)}" style="color:var(--acc)">تنزيل</a></div></div>`).join('');
   if(canShare)$('xShare').onclick=async()=>{try{await navigator.share({files:links.map(l=>new File([l.blob],l.name,{type:l.blob.type}))})}catch(e){if(e.name!=='AbortError')toast('ما قدرت أفتح المشاركة')}}}
  else toast('تم التصدير ✓')};
 
@@ -1063,11 +1155,11 @@ function drawPresets(){const mine=myPresets();
  $('pList').innerHTML=mine.map((p,i)=>`<span class="pr mine"><button data-m="${i}">★ ${esc(p.n)}</button><button class="x" data-del="${i}" aria-label="حذف">✕</button></span>`).join('')+
   BUILTIN.map((p,i)=>`<span class="pr"><button data-b="${i}">${esc(p.n)}</button></span>`).join('')}
 $('pList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.del!==undefined){const m=myPresets(),p=m[+b.dataset.del];if(!confirm(`تحذف الإعداد «${p.n}»؟`))return;m.splice(+b.dataset.del,1);localStorage.setItem(PK,JSON.stringify(m));drawPresets();return}
+ if(b.dataset.del!==undefined){const m=myPresets(),p=m[+b.dataset.del];if(!confirm(T(`تحذف الإعداد «${p.n}»؟`)))return;m.splice(+b.dataset.del,1);localStorage.setItem(PK,JSON.stringify(m));drawPresets();return}
  if(!S())return toast('افتح صورة أول');
  if(b.dataset.m!==undefined){const p=myPresets()[+b.dataset.m];change(s=>{const keep={crop:s.crop,rot:s.rot,masks:s.masks};Object.assign(s,clone(p.s),keep)});toast('تم تطبيق «'+p.n+'»')}
  else{const p=BUILTIN[+b.dataset.b];change(s=>{const keep={crop:s.crop,rot:s.rot,masks:s.masks};Object.assign(s,defaults(),clone(p.s),keep)});toast('تم تطبيق «'+p.n+'»')}};
-$('pSave').onclick=()=>{if(!S())return toast('افتح صورة وعدّلها أول');const n=(prompt('اسم الإعداد الجاهز؟ (مثلاً: ستايلي)')||'').trim();if(!n)return;
+$('pSave').onclick=()=>{if(!S())return toast('افتح صورة وعدّلها أول');const n=(prompt(T('اسم الإعداد الجاهز؟ (مثلاً: ستايلي)'))||'').trim();if(!n)return;
  const c=clone(S());delete c.crop;delete c.rot;delete c.masks;const m=myPresets().filter(p=>p.n!==n);m.unshift({n,s:c});
  try{localStorage.setItem(PK,JSON.stringify(m));drawPresets();toast('انحفظ «'+n+'»')}catch{toast('ما قدرت أحفظ')}};
 drawPresets();
@@ -1075,7 +1167,7 @@ drawPresets();
 /* ============ مقاسات التصدير والإطار ============ */
 function exportLayout(cw,ch,v){const box={ig:[1080,1350],sq:[1080,1080],story:[1080,1920]}[v];
  if(box){const [W,H]=box,pad=Math.round(W*.04),sc=Math.min((W-2*pad)/cw,(H-2*pad)/ch),pw=Math.round(cw*sc),ph=Math.round(ch*sc);return{W,H,sc,pw,ph,ox:Math.round((W-pw)/2),oy:Math.round((H-ph)/2),box:1}}
- const lim=v==='1080w'?0:v==='yt'?3840:+v,sc=v==='1080w'?Math.min(1,1080/cw):lim?Math.min(1,lim/Math.max(cw,ch)):1,pw=Math.max(1,Math.round(cw*sc)),ph=Math.max(1,Math.round(ch*sc));
+ const lim=v==='1080w'?0:v==='yt'?3840:v==='custom'?(+$('xLong').value||0):+v,sc=v==='1080w'?Math.min(1,1080/cw):lim?Math.min(1,lim/Math.max(cw,ch)):1,pw=Math.max(1,Math.round(cw*sc)),ph=Math.max(1,Math.round(ch*sc));
  return{W:pw,H:ph,sc,pw,ph,ox:0,oy:0,box:0}}
 $('xSize').addEventListener('change',()=>$('xFrameL').style.display=['ig','sq','story'].includes($('xSize').value)?'grid':'none');
 
@@ -1112,6 +1204,116 @@ function shRel(it){if(!it.sharp)return null;const v=LIB.map(x=>x.sharp).filter(B
 function shBadge(it){const r=shRel(it);if(r===null)return'';return r<.25?'<span class="sh bad">〰 مهزوزة؟</span>':r>=.6?'<span class="sh ok">✓ حادة</span>':''}
 function shLine(it){const r=shRel(it);if(r===null)return'';return`<div style="font-size:13px;color:var(--mu)">الحدّة مقارنة بباقي الصور: <b style="color:${r<.25?'#ff8a7a':r>=.6?'#8fe39a':'var(--ink)'}">${r<.25?'ضعيفة، يمكن مهزوزة':r>=.6?'زينة':'متوسطة'}</b></div>`}
 function focusCheck(it){if(!it.fp){toast('انتظر لين تفتح الصورة كاملة');return}if(lz===2){lz=0;lfp=null}else{lz=2;lfp=it.fp}lfit();if(lz===2)toast('هذي أحدّ نقطة في الصورة بحجمها الحقيقي 100%')}
+
+/* ============ خذ التعديل من صورة ثانية ============ */
+const isEdited=p=>JSON.stringify(portable(p.s))!==JSON.stringify(portable(defaults()));
+async function takeFrom(src,opt){const p=photos[cur];if(!p||!src||src===p)return;
+ change(s=>{const keep={crop:s.crop,rot:s.rot,masks:s.masks},c=clone(src.s);Object.assign(s,c);
+  if(!opt.crop){s.crop=keep.crop;s.rot=keep.rot}if(!opt.masks)s.masks=keep.masks;else s.masks.forEach(m=>m.id=m.id+'_'+Date.now().toString(36))});
+ if(opt.masks&&p.s.masks.some(m=>m.on&&AI_TYPES[m.type])){busy(true,'أجهّز الماسكات…');await tick();try{await ensureAI(p,PV,p.s)}finally{busy(false)}render()}
+ toast('تم نقل التعديل من «'+src.file.name+'»')}
+$('bFrom').onclick=()=>{if(!S())return toast('افتح صورة أول');const others=photos.map((p,i)=>({p,i})).filter(x=>x.i!==cur);if(!others.length)return toast('افتح أكثر من صورة عشان تنقل التعديل بينهن');
+ others.sort((a,b)=>isEdited(b.p)-isEdited(a.p));
+ $('fGrid').innerHTML=others.map(({p,i})=>`<button class="th" data-i="${i}" style="position:relative;height:96px;width:100%;background-size:cover;background-position:center;${p.thumb?`background-image:url(${p.thumb})`:''}"><span>${esc(p.file.name)}</span>${isEdited(p)?'<b style="position:absolute;top:4px;inset-inline-start:4px;background:var(--acc);color:#1a1300;font-size:11px;padding:1px 6px;border-radius:6px">معدّلة</b>':''}</button>`).join('');
+ $('dFrom').classList.add('on')};
+$('fGrid').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('dFrom').classList.remove('on');takeFrom(photos[+b.dataset.i],{masks:$('fMasks').checked,crop:$('fCrop').checked})};
+$('bPrev').onclick=()=>{if(!S())return toast('افتح صورة أول');if(cur<1)return toast('ما في صورة قبل هذي في الشريط');takeFrom(photos[cur-1],{masks:false,crop:false})};
+
+/* language */
+$('lang').value=self.LANG||'ar';$('lang').onchange=()=>{try{localStorage.setItem('falcon:lang',$('lang').value)}catch{}location.reload()};
+
+/* toolbar icons */
+{const I={bOpen:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ bBA:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M12 9l9 8" opacity=".6"/>',
+ bMask:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/>',
+ bCrop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/>',
+ bWB:'<path d="M14 4l6 6"/><path d="M17 7l-9.5 9.5L4 20l3.5-3.5"/><path d="M12 6l6 6"/>',
+ bZoom:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/>',
+ bUndo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+ bRedo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
+ bCopy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+ bPaste:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+ bSync:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5l2-2.5"/><path d="M20 20v-5h-5"/>',
+ bExport:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'};
+ const lab={bUndo:'تراجع',bRedo:'إعادة'};
+ for(const id in I){const b=$(id);if(!b)continue;if(lab[id])b.textContent=lab[id];b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${I[id]}</svg>`)}}
+
+/* tap-to-select any object */
+async function pickObject(m,u,v){const p=photos[cur],im=PV;busy(true,'أحدد الشي اللي ضغطت عليه…');await tick();
+ try{if(p.ai?.subject===undefined){try{p.ai=p.ai||{};p.ai.subject=await aiSubject(im)}catch(e){p.ai.subject=null}}
+  const map=objMap(im,p.ai.subject,u,v);p.objs=p.objs||{};p.objs[m.id]={map};
+  const prev=clone(S());m.seed=[u,v];const ph=photos[cur];ph.hist.push(prev);ph.fut=[];save();
+  if(!Object.values(m.a).some(x=>x))toast('تم التحديد. الحين حرّك الإضاءة أو الألوان تحت');}
+ finally{busy(false)}drawMaskPanel();render()}
+function objMap(im,sub,u,v){const g=guideOf(im,320),{w,h,c}=g,n=w*h,sx=clamp(Math.round(u*w-.5),0,w-1),sy=clamp(Math.round(v*h-.5),0,h-1),s0=sy*w+sx;
+ const L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=.2126*c[i*3]+.7152*c[i*3+1]+.0722*c[i*3+2];
+ const d=new Float32Array(n);
+ // 1) inside the AI subject? take only the connected piece you tapped (one person out of many)
+ const sv=sub?(i=>samp(sub,((i%w)+.5)/w,(((i/w)|0)+.5)/h)):null;
+ if(sv&&sv(s0)>.45){const R=new Uint8Array(n),q=[s0];R[s0]=1;while(q.length){const i=q.pop(),x=i%w;for(const j of[x>0?i-1:-1,x<w-1?i+1:-1,i-w,i+w]){if(j<0||j>=n||R[j])continue;if(sv(j)>.35){R[j]=1;q.push(j)}}}
+  for(let i=0;i<n;i++)d[i]=R[i]?sv(i):0}
+ else{// 2) colour/texture region growing from the tapped spot
+  const gr=new Float32Array(n);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;gr[i]=Math.abs(L[i+1]-L[i-1])+Math.abs(L[i+w]-L[i-w])}
+  let mr=0,mg=0,mb=0,k=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const xx=clamp(sx+x,0,w-1),yy=clamp(sy+y,0,h-1),i=yy*w+xx;mr+=c[i*3];mg+=c[i*3+1];mb+=c[i*3+2];k++}mr/=k;mg/=k;mb/=k;
+  const lum=Math.max(.04,.2126*mr+.7152*mg+.0722*mb),tol=.14+lum*.32;
+  const dm=i=>(Math.abs(c[i*3]-mr)+Math.abs(c[i*3+1]-mg)+Math.abs(c[i*3+2]-mb));
+  const R=new Uint8Array(n),q=[s0];R[s0]=1;let cnt=1;
+  while(q.length){const i=q.pop(),x=i%w;for(const j of[x>0?i-1:-1,x<w-1?i+1:-1,i-w,i+w]){if(j<0||j>=n||R[j])continue;
+   const dc=Math.abs(c[i*3]-c[j*3])+Math.abs(c[i*3+1]-c[j*3+1])+Math.abs(c[i*3+2]-c[j*3+2]);if(dc<.06+lum*.08&&dm(j)<tol&&gr[j]<.35){R[j]=1;cnt++;q.push(j)}}}
+  for(let i=0;i<n;i++)d[i]=R[i]?1:0}
+ const t=new Float32Array(n);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;t[i]=(d[i]*4+d[i-1]+d[i+1]+d[i-w]+d[i+w])/8}
+ return jbu({w,h,d:t},g,guideOf(im,900),.07)}
+$('bSmart')&&0;/* smart AI edit: understands the scene (people, landscape, night/stars, wildlife) */
+function autoVals(s){const {src}=PV,n=src.length/3,step=Math.max(1,(n/60000)|0),Ls=[];
+ for(let i=0;i<n;i+=step){const k=i*3;Ls.push(.2126*G2L[src[k]]+.7152*G2L[src[k+1]]+.0722*G2L[src[k+2]])}Ls.sort((a,b)=>a-b);
+ const q=p=>Ls[Math.min(Ls.length-1,(Ls.length*p)|0)],med=Math.max(1e-5,q(.5)),hi=q(.99),lo=q(.01);
+ s.exp=+clamp(Math.log2(.18/med)*.75,-3,3).toFixed(2);const ev=Math.pow(2,s.exp),H=Math.pow(hi*ev,1/2.2),Lo=Math.pow(lo*ev,1/2.2);
+ s.hi=Math.round(clamp(-(H-.8)*120,-80,0));s.sh=Math.round(clamp((.25-Lo)*120,0,60));s.wh=Math.round(clamp((.95-H)*60,-30,40));s.bk=Math.round(clamp(-(Lo-.02)*200,-30,20));s.con=10;s.vib=15;
+ return{med,hi,lo}}
+function sceneOf(im,sub,sky,st){const g=guideOf(im,200),{w,h,c}=g,n=w*h;let subA=0,skin=0,skinIn=0,skyA=0;
+ for(let i=0;i<n;i++){const u=((i%w)+.5)/w,v=(((i/w)|0)+.5)/h,r=c[i*3],gg=c[i*3+1],b=c[i*3+2],sv=sub?samp(sub,u,v):0;if(sv>.5)subA++;if(sky&&samp(sky,u,v)>.5)skyA++;
+  const R8=r*255,G8=gg*255,B8=b*255,Y=.299*R8+.587*G8+.114*B8,Cb=128-.1687*R8-.3313*G8+.5*B8,Cr=128+.5*R8-.4187*G8-.0813*B8,isSkin=Y>70&&Y<235&&Cr>140&&Cr<168&&Cb>88&&Cb<122&&R8>G8&&R8-B8>25;if(isSkin){skin++;if(sv>.5)skinIn++}}
+ subA/=n;skyA/=n;const night=st.med<.012&&st.hi<.35;
+ const people=subA>.02&&skinIn/Math.max(1,subA*n)>.1&&skinIn/Math.max(1,skin)>.5;
+ return{night,people,subA,skyA,kind:night?(skyA>.15||st.med<.006?'stars':'night'):people?'people':subA>.004&&subA<.5?'subject':skyA>.12?'landscape':'general'}}
+const SCENE_AR={stars:'ليل ونجوم',night:'تصوير ليلي',people:'أشخاص',subject:'هدف واضح (طير/حيوان/شي)',landscape:'طبيعة ومناظر',general:'عام'};
+async function smartEdit(){if(!PV)return toast('افتح صورة أول');const p=photos[cur];busy(true,'الذكاء الاصطناعي يحلل الصورة…');await tick();
+ try{p.ai=p.ai||{};if(p.ai.subject===undefined){try{p.ai.subject=await aiSubject(PV)}catch(e){p.ai.subject=null}}if(p.ai.sky===undefined)p.ai.sky=aiSky(PV);
+  const tmp=defaults(),st=autoVals(tmp),sc=sceneOf(PV,p.ai.subject,p.ai.sky,st);
+  change(s=>{const keep={crop:s.crop,rot:s.rot};Object.assign(s,defaults(),tmp,keep);s.masks=(s.masks||[]).filter(m=>!m.smart);
+   const add=(type,a,name)=>{const m=newMask(type);m.smart=1;m.name='✨ '+name;Object.assign(m.a,a);s.masks.push(m)};
+   s.shp=40;
+   if(sc.kind==='stars'||sc.kind==='night'){s.exp=+clamp(s.exp,-1,2.5).toFixed(2);s.sh=Math.max(s.sh,40);s.hi=Math.min(s.hi,-40);s.bk=-10;s.cla=20;s.dhz=sc.kind==='stars'?20:8;s.temp=-8;s.nr=45;s.vib=20;s.con=15;
+    if(p.ai.sky&&sc.skyA>.08)add('sky',{wh:20,cla:25,dhz:15,con:10},'السماء والنجوم');if(p.ai.sky&&sc.skyA>.08)add('ground',{sh:20,exp:.2,nr:0},'الأرض')}
+   else if(sc.kind==='people'){s.tex=-10;s.cla=0;s.vib=10;s.temp=4;s.shp=30;
+    add('subject',{exp:.15,tex:-15,sh:10,temp:3},'الأشخاص');add('bg',{exp:-.25,cla:-10,sat:-10},'الخلفية')}
+   else if(sc.kind==='subject'){s.cla=8;s.dhz=5;
+    add('subject',{exp:.2,tex:20,cla:15,sat:8},'الهدف');add('bg',{exp:-.3,cla:-15,sat:-8},'الخلفية');
+    if(p.ai.sky&&sc.skyA>.12)add('sky',{hi:-20,dhz:10},'السماء')}
+   else{s.cla=15;s.dhz=10;s.vib=25;
+    if(p.ai.sky&&sc.skyA>.08){add('sky',{hi:-35,dhz:15,sat:12,temp:-5,exp:-.15},'السماء');add('ground',{sh:15,cla:12,tex:10,temp:4},'الأرض')}}
+  });
+  syncUI();drawMaskPanel();render();toast(T('✨ تعديل ذكي:')+' '+T(SCENE_AR[sc.kind])+' — '+T('تقدر تعدّل أي شي بيدك'))}
+ finally{busy(false)}}
+
+/* competition export: fit under a file-size limit, set DPI */
+const fmtMB=b=>(b/1048576).toFixed(b<1048576?2:1)+' MB';
+const toB=(c,f,q)=>new Promise(r=>c.toBlob(r,'image/'+f,q));
+async function encodeFit(c,fmt,q,maxB){let b=await toB(c,fmt,q);if(!maxB||b.size<=maxB||fmt!=='jpeg')return b;
+ let lo=.4,hi=q,best=null;for(let i=0;i<7;i++){const m=(lo+hi)/2,t=await toB(c,fmt,m);if(t.size<=maxB){best=t;lo=m}else hi=m}
+ if(best)return best;// still too big at low quality: shrink the pixels
+ let cv=c;for(let k=0;k<6;k++){const r=Math.sqrt(maxB/b.size)*.95,n=document.createElement('canvas');n.width=Math.max(1,Math.round(cv.width*r));n.height=Math.max(1,Math.round(cv.height*r));const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,n.width,n.height);cv=n;b=await toB(cv,fmt,.8);if(b.size<=maxB){c.width=cv.width;c.height=cv.height;return b}}
+ return b}
+async function setDPI(b,dpi){try{const a=new Uint8Array(await b.arrayBuffer());if(a[0]===0xFF&&a[1]===0xD8&&a[2]===0xFF&&a[3]===0xE0&&a[6]===0x4A&&a[7]===0x46&&a[8]===0x49&&a[9]===0x46){a[13]=1;a[14]=dpi>>8;a[15]=dpi&255;a[16]=dpi>>8;a[17]=dpi&255;return new Blob([a],{type:b.type})}
+  // no JFIF header: insert one
+  const app0=new Uint8Array([0xFF,0xE0,0,16,0x4A,0x46,0x49,0x46,0,1,1,1,dpi>>8,dpi&255,dpi>>8,dpi&255,0,0]);const o=new Uint8Array(a.length+18);o.set(a.subarray(0,2));o.set(app0,2);o.set(a.subarray(2),20);return new Blob([o],{type:b.type})}catch{return b}}
+$('xQ').addEventListener('input',()=>$('xQo').textContent=$('xQ').value);
+$('xSize').addEventListener('change',()=>$('xCust').style.display=$('xSize').value==='custom'?'block':'none');
+$('xPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('xLong').value=b.dataset.l;$('xMB').value=b.dataset.m};
+{const k='falcon:comp';try{const o=JSON.parse(localStorage.getItem(k)||'{}');if(o.l!=null)$('xLong').value=o.l;if(o.m!=null)$('xMB').value=o.m;if(o.d)$('xDPI').value=o.d}catch{}
+ ['xLong','xMB','xDPI'].forEach(id=>$(id).addEventListener('change',()=>{try{localStorage.setItem(k,JSON.stringify({l:$('xLong').value,m:$('xMB').value,d:$('xDPI').value}))}catch{}}));
+ if($('xSize').value==='custom')$('xCust').style.display='block'}
+$('bSmart').onclick=smartEdit;
 }
 </script>
 </body>
