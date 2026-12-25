@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Falcon Raw</title>
-<meta name="claude:search" content="محرر صور RAW للمصورين على التابلت بأسلوب Camera Raw و Lightroom: يفتح ملفات CR2 و CR3 و NEF و ARW و DNG و RAF من الهارد، ويعدّل التعريض والتباين والإضاءات والظلال والأبيض والأسود وحرارة اللون والصبغة والوضوح وإزالة الضباب والحيوية والتشبع، مع منحنى، وخلّاط ألوان HSL، وحدّة وتقليل نويز، وفنييت، وقص وتعديل ميلان، ومقارنة قبل وبعد، وهستوغرام. يشتغل على عدة صور مع نسخ الإعدادات وتصدير JPG. واجهة داكنة عربية.">
+<meta name="claude:search" content="محرر صور RAW للمصورين على التابلت بأسلوب Camera Raw و Lightroom: يفتح ملفات CR2 و CR3 و NEF و ARW و DNG و RAF، ويعدّل التعريض والتباين والإضاءات والظلال والأبيض والأسود وحرارة اللون والصبغة والوضوح وإزالة الضباب والحيوية والتشبع، مع منحنى، وخلّاط ألوان HSL، وحدّة وتقليل نويز، وفنييت، وقص وتعديل ميلان، ومقارنة قبل وبعد، وهستوغرام. يشتغل على عدة صور مع نسخ الإعدادات وتصدير JPG. واجهة داكنة عربية.">
 <link rel="manifest" href="manifest.json">
 <script src="i18n-dict.js"></script>
 <script src="i18n.js"></script>
@@ -208,13 +208,13 @@ summary::-webkit-details-marker{display:none}
   <div id="tag">قبل</div>
   <div id="welcome"><div>
    <img src="icons/icon-192.png" alt="" style="width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 12px">
-   <h2>افتح صور الرو من الهارد</h2>
-   <p>وصّل الـ SSD بالتاب، اضغط «فتح صور»، ومن نافذة الاختيار روح للهارد وحدد الصور (تقدر تختار أكثر من وحدة).</p>
+   <h2>اختر صورة</h2>
+   <p>اضغط «فتح صور» واختر الصور اللي تبي تعدّلها (تقدر تختار أكثر من وحدة).</p>
    <ul>
     <li>عدّل الإضاءة والألوان من اللوحة الجانبية، مثل Camera Raw بالضبط.</li>
     <li>اضغط مرتين على اسم أي شريط يرجّعه صفر.</li>
     <li>عدّلت صورة وعاجبتك؟ «نسخ الإعدادات» ثم «لصق» أو «مزامنة» على باقي الصور.</li>
-    <li>آخر شي «تصدير» → JPG، واحفظه على الهارد أو في الصور.</li>
+    <li>آخر شي «تصدير» → JPG، واحفظها وين ما تبي.</li>
    </ul>
    <p style="font-size:13px">تقدر تضيفه على الشاشة الرئيسية للتاب، وبعدها يشتغل بدون إنترنت.</p>
    <div class="fmts">CR2 · CR3 · NEF · ARW · DNG · RAF · ORF · RW2 · PEF · SRW · + JPG / PNG / TIFF / HEIC</div>
@@ -314,7 +314,7 @@ summary::-webkit-details-marker{display:none}
  </div>
  <div id="lgrid"><div id="lempty"><div>
   <h2 style="margin:0 0 6px">مستعرض صور الرو</h2>
-  <p>اختر مجلد الصور من الهارد، وبتطلع لك كل الصور مرة وحدة بسرعة، حتى صور الرو.</p>
+  <p>اختر مجلد الصور، وبتطلع لك كل الصور مرة وحدة بسرعة، حتى صور الرو.</p>
   <ul>
    <li>اضغط على أي صورة تكبر، وقلّب بالأسهم أو بالسحب.</li>
    <li>قيّم بالنجوم (1–5)، و P للمختارة، و X للمرفوضة.</li>
@@ -338,18 +338,18 @@ summary::-webkit-details-marker{display:none}
  <label>أي صور؟<select id="xWhich"><option value="cur">الصورة الحالية</option><option value="sel">الصور المحددة</option><option value="all">كل الصور</option></select></label>
  <div class="row">
   <label style="flex:1">الصيغة<select id="xFmt"><option value="jpeg">JPG</option><option value="png">PNG</option></select></label>
-  <label style="flex:1">المقاس<select id="xSize"><option value="0">الحجم الكامل</option><option value="4096">4096 بكسل (طباعة)</option><option value="2048">2048 بكسل (نت)</option><option value="1080w">إنستقرام: عرض 1080</option><option value="ig">إنستقرام بوست 4:5 (1080×1350) بإطار</option><option value="sq">إنستقرام مربع (1080×1080) بإطار</option><option value="story">ستوري / ريلز (1080×1920) بإطار</option><option value="yt">يوتيوب 4K (3840 بكسل)</option><option value="custom">🏆 مسابقة / مقاس تختاره أنت</option></select></label>
+  <label style="flex:1">المقاس<select id="xSize"><option value="0">الحجم الكامل</option><option value="4096">4096 بكسل (طباعة)</option><option value="2048">2048 بكسل (نت)</option><option value="1080w">إنستقرام: عرض 1080</option><option value="ig">إنستقرام بوست 4:5 (1080×1350) بإطار</option><option value="sq">إنستقرام مربع (1080×1080) بإطار</option><option value="story">ستوري / ريلز (1080×1920) بإطار</option><option value="yt">يوتيوب 4K (3840 بكسل)</option><option value="custom">مقاس وحجم تختاره أنت</option></select></label>
  </div>
  <div id="xCust" class="cust" style="display:none">
   <div class="row">
-   <label style="flex:1">الضلع الأطول (بكسل)<input type="number" id="xLong" min="200" max="20000" step="100" value="3000" inputmode="numeric"></label>
+   <label style="flex:1">قياس الصورة: الضلع الأطول (بكسل)<input type="number" id="xLong" min="200" max="20000" step="100" value="3000" inputmode="numeric"></label>
    <label style="flex:1">أكبر حجم للملف (MB)<input type="number" id="xMB" min="0" max="100" step="0.1" value="2" inputmode="decimal"></label>
    <label style="flex:1">الدقة DPI<select id="xDPI"><option value="72">72</option><option value="240">240</option><option value="300" selected>300</option></select></label>
   </div>
   <div class="row" id="xPre">
    <button data-l="1920" data-m="1">1920 · 1MB</button><button data-l="2048" data-m="2">2048 · 2MB</button><button data-l="3000" data-m="3">3000 · 3MB</button><button data-l="3840" data-m="5">3840 · 5MB</button><button data-l="0" data-m="0">كامل · بدون حد</button>
   </div>
-  <div class="grp" style="padding:0">اكتب الشروط اللي تطلبها المسابقة. إذا الملف طلع أكبر من الحد، التطبيق ينزّل الجودة بنفسه لين يصير تحت الحد. خلّ الحجم 0 إذا ما في حد.</div>
+  <div class="grp" style="padding:0">اكتب قياس الصورة وكم MB تبيها. إذا الملف طلع أكبر، التطبيق ينزّل الجودة بنفسه لين يصير تحت الحجم اللي كتبته. خلّ الحجم 0 إذا ما يهمك.</div>
  </div>
  <label id="xFrameL" style="display:none">لون الإطار<select id="xFrame"><option value="#ffffff">أبيض</option><option value="#000000">أسود</option><option value="#1e1f21">رمادي غامق</option></select></label>
  <label class="chk"><input type="checkbox" id="xWm"> حط علامة مائية (شعارك أو اسمك)</label>
@@ -1034,7 +1034,7 @@ $('xGo').onclick=async()=>{save();const which=$('xWhich').value,list=which==='cu
  $('xGo').disabled=false;
  if(links.length){
   const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File([links[0].blob],links[0].name,{type:links[0].blob.type})]}));
-  $('out').innerHTML=(canShare?`<button class="pri" id="xShare">حفظ الصور (${links.length}) ← اختر «حفظ في الملفات» وحدد الهارد</button>`:'')+
+  $('out').innerHTML=(canShare?`<button class="pri" id="xShare">حفظ الصور (${links.length}) ← اختر «حفظ في الملفات»</button>`:'')+
    '<p style="margin:0;color:var(--mu)">أو اضغط ضغطة طويلة على أي صورة واختر «حفظ الصورة»، أو استعمل زر «تنزيل».</p>'+
    links.map(l=>`<div><img alt="" src="${l.url}"><div class="row" style="align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--mu);direction:ltr">${esc(l.name)} · ${l.dims} · ${fmtMB(l.blob.size)}</span><a href="${l.url}" download="${esc(l.name)}" style="color:var(--acc)">تنزيل</a></div></div>`).join('');
   if(canShare)$('xShare').onclick=async()=>{try{await navigator.share({files:links.map(l=>new File([l.blob],l.name,{type:l.blob.type}))})}catch(e){if(e.name!=='AbortError')toast('ما قدرت أفتح المشاركة')}}}
