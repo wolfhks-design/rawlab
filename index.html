@@ -114,7 +114,11 @@ summary::-webkit-details-marker{display:none}
 .grp{font-size:11px;color:var(--mu);margin:8px 0 2px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .row>button{flex:1}
-.seg{display:flex;background:#151617;border-radius:8px;padding:2px;gap:2px}.seg.asp{flex-wrap:wrap}.cust input[type=number]{direction:ltr;background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:36px;padding:0 10px;color:inherit;width:100%;font:inherit}#xPre{flex-wrap:wrap;gap:6px}#xPre button{flex:1 0 auto;font-size:12px;direction:ltr}.smart{width:100%;margin-bottom:8px;min-height:42px;font-weight:700;background:linear-gradient(90deg,#e8b04a,#f3d27a);color:#1a1205}.seg.asp button{flex:1 0 auto}
+.seg{display:flex;background:#151617;border-radius:8px;padding:2px;gap:2px}.seg.asp{flex-wrap:wrap}.pro{background:linear-gradient(90deg,#e8b04a,#f3d27a);color:#1a1205;font-weight:700;border:0}body.isPro #bPro{background:var(--p2);color:var(--acc)}
+#dPro .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dPro .cmp>div{border:1px solid var(--ln);border-radius:12px;padding:10px}#dPro .cmp .gold{border-color:var(--acc)}#dPro ul{margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7}
+#dPro .price{font-size:22px;margin:12px 0 6px}#dPro .price s{color:var(--mu);font-size:16px}#dPro .price b{color:var(--acc)}#dPro .price small{font-size:12px;color:var(--mu);display:block}
+.paybtn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;text-decoration:none;font-weight:700;background:#ffc439;color:#111}#proCode{background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:38px;padding:0 10px;color:inherit;font:inherit}.ok{color:#45d483;font-weight:700}
+@media(max-width:640px){#bPro span{display:none}#bPro{min-height:30px;padding:0 10px}}.cust input[type=number]{direction:ltr;background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:36px;padding:0 10px;color:inherit;width:100%;font:inherit}#xPre{flex-wrap:wrap;gap:6px}#xPre button{flex:1 0 auto;font-size:12px;direction:ltr}.smart{width:100%;margin-bottom:8px;min-height:42px;font-weight:700;background:linear-gradient(90deg,#e8b04a,#f3d27a);color:#1a1205}.seg.asp button{flex:1 0 auto}
 .seg button{flex:1;border:0;background:none;min-height:32px;padding:0 4px;font-size:12px}
 #lFilt button{flex:none;padding:0 9px;white-space:nowrap}
 .plist{display:flex;flex-wrap:wrap;gap:6px}.plist .pr{display:flex;align-items:center;background:var(--p2);border:1px solid var(--ln);border-radius:8px}.plist .pr button{border:0;background:none;min-height:34px;padding:0 10px;font-size:13px}.plist .pr .x{color:var(--mu);padding:0 8px}.plist .pr.mine{border-color:#6b5a2e}
@@ -183,6 +187,7 @@ summary::-webkit-details-marker{display:none}
  <h1><img src="icons/icon-192.png" alt="">Falcon Raw</h1>
  <button id="ver" title="اضغط عشان تتأكد من التحديثات"></button>
  <div class="tabs"><button id="tLib">المستعرض</button><button id="tEd" class="on">المحرر</button></div>
+ <button id="bPro" class="pro">⭐ <span>النسخة الكاملة</span></button>
  <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
  <div class="tools">
  <button class="ed pri" id="bOpen">فتح صور</button>
@@ -333,6 +338,21 @@ summary::-webkit-details-marker{display:none}
 
 <input type="file" id="fIn" multiple hidden>
 
+<div class="dlg" id="dPro"><div>
+ <h3>⭐ Falcon Raw الكاملة</h3>
+ <div id="proOn" style="display:none"><p class="ok">✓ النسخة الكاملة مفعّلة. شكراً لك!</p><p class="grp" id="proWho"></p></div>
+ <div id="proOff">
+  <div class="cmp">
+   <div><b>المجانية</b><ul><li>كل أدوات التعديل والماسكات</li><li>التصدير لين 1080 بكسل</li><li>علامة «Falcon Raw» صغيرة على الصور</li></ul></div>
+   <div class="gold"><b>الكاملة</b><ul><li>التصدير بالحجم الكامل وبدون علامة</li><li>TIFF ومقاس وحجم تختاره أنت</li><li>كل التحديثات والميزات الجديدة مجاناً</li></ul></div>
+  </div>
+  <p class="price"><s>$29</s> <b>$19</b> <small>(حوالي 7 ريال) · عرض الأوائل · دفعة وحدة</small></p>
+  <a class="pri paybtn" id="proPay" target="_blank" rel="noopener">ادفع بـ PayPal</a>
+  <p class="grp">بعد الدفع يوصلك رابط التفعيل على إيميلك. اضغطه أو الصق الكود هني:</p>
+  <div class="row"><input id="proCode" placeholder="كود التفعيل" style="direction:ltr;flex:1"><button id="proAct">فعّل</button></div>
+ </div>
+ <div class="row"><button data-close>إغلاق</button></div>
+</div></div>
 <div class="dlg" id="dExp"><div>
  <h3>تصدير</h3>
  <label>أي صور؟<select id="xWhich"><option value="cur">الصورة الحالية</option><option value="sel">الصور المحددة</option><option value="all">كل الصور</option></select></label>
@@ -1013,7 +1033,7 @@ let dl=null;
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.hasAttribute('data-close'))d.classList.remove('on')}));
 $('bExport').onclick=()=>{if(!photos.length)return toast('افتح صور أول');$('out').innerHTML='';$('xP').style.display='none';$('dExp').classList.add('on')};
 $('xFmt').onchange=()=>$('xQ').parentElement.style.display=['png','tiff'].includes($('xFmt').value)?'none':'grid';
-$('xGo').onclick=async()=>{save();const which=$('xWhich').value,list=which==='cur'?[photos[cur]]:which==='sel'?photos.filter(p=>p.chk):photos;
+$('xGo').onclick=async()=>{if(!PRO&&($('xFmt').value==='tiff'||$('xSize').value==='custom')){$('dExp').classList.remove('on');openPro();return toast('هذي الميزة في النسخة الكاملة')}save();const which=$('xWhich').value,list=which==='cur'?[photos[cur]]:which==='sel'?photos.filter(p=>p.chk):photos;
  if(!list.length)return toast('ما في صور محددة');$('xGo').disabled=true;const P=$('xP');P.style.display='block';$('out').innerHTML='';const links=[];
  for(let n=0;n<list.length;n++){const p=list[n];try{
   const im=await loadImage(p.file,false),small=downscale(im,1700),bl=blurGrid(small);await ensureAI(p,small,p.s);const MM=compileMasks(p.s,p,im.h/im.w);const out=new ImageData(im.w,im.h),pr=prep(p.s),step=Math.max(16,(2e6/im.w)|0);
@@ -1023,7 +1043,7 @@ $('xGo').onclick=async()=>{save();const which=$('xWhich').value,list=which==='cu
   const g=geom(p.s,im.w,im.h),L=exportLayout(g.cw,g.ch,$('xSize').value),sc=L.sc;
   const fc=document.createElement('canvas');fc.width=L.W;fc.height=L.H;const fx=fc.getContext('2d');fx.imageSmoothingQuality='high';fx.fillStyle=L.box?$('xFrame').value:'#000';fx.fillRect(0,0,fc.width,fc.height);
   fx.save();fx.translate(L.ox,L.oy);fx.beginPath();fx.rect(0,0,L.pw,L.ph);fx.clip();drawFinal(fx,pc,p.s,im.w,im.h,sc);fx.restore();
-  if($('xWm').checked)drawWm(fx,{x:L.ox,y:L.oy,w:L.pw,h:L.ph});
+  if($('xWm').checked)drawWm(fx,{x:L.ox,y:L.oy,w:L.pw,h:L.ph});if(!PRO)freeMark(fx,{x:L.ox,y:L.oy,w:L.pw,h:L.ph});
   pc.width=pc.height=1;
   const fmt=$('xFmt').value,cust=$('xSize').value==='custom',maxB=cust&&fmt==='jpeg'?(+$('xMB').value||0)*1048576:0;
   let blob=fmt==='tiff'?tiffBlob(fc,cust?+$('xDPI').value:300):await encodeFit(fc,fmt,$('xQ').value/100,maxB);if(cust&&fmt==='jpeg')blob=await setDPI(blob,+$('xDPI').value);const dims=fc.width+'×'+fc.height;fc.width=fc.height=1;
@@ -1167,7 +1187,7 @@ drawPresets();
 /* ============ مقاسات التصدير والإطار ============ */
 function exportLayout(cw,ch,v){const box={ig:[1080,1350],sq:[1080,1080],story:[1080,1920]}[v];
  if(box){const [W,H]=box,pad=Math.round(W*.04),sc=Math.min((W-2*pad)/cw,(H-2*pad)/ch),pw=Math.round(cw*sc),ph=Math.round(ch*sc);return{W,H,sc,pw,ph,ox:Math.round((W-pw)/2),oy:Math.round((H-ph)/2),box:1}}
- const lim=v==='1080w'?0:v==='yt'?3840:v==='custom'?(+$('xLong').value||0):+v,sc=v==='1080w'?Math.min(1,1080/cw):lim?Math.min(1,lim/Math.max(cw,ch)):1,pw=Math.max(1,Math.round(cw*sc)),ph=Math.max(1,Math.round(ch*sc));
+ let lim=v==='1080w'?0:v==='yt'?3840:v==='custom'?(+$('xLong').value||0):+v;if(!PRO)lim=lim?Math.min(lim,1080):1080;constsc=v==='1080w'?Math.min(1,1080/cw):lim?Math.min(1,lim/Math.max(cw,ch)):1,pw=Math.max(1,Math.round(cw*sc)),ph=Math.max(1,Math.round(ch*sc));
  return{W:pw,H:ph,sc,pw,ph,ox:0,oy:0,box:0}}
 $('xSize').addEventListener('change',()=>$('xFrameL').style.display=['ig','sq','story'].includes($('xSize').value)?'grid':'none');
 
@@ -1322,6 +1342,25 @@ function tiffBlob(c,dpi){const w=c.width,h=c.height,d=c.getContext('2d').getImag
  v.setUint16(bpsOff,8,true);v.setUint16(bpsOff+2,8,true);v.setUint16(bpsOff+4,8,true);v.setUint32(resOff,dpi,true);v.setUint32(resOff+4,1,true);v.setUint32(resOff+8,dpi,true);v.setUint32(resOff+12,1,true);
  for(let i=0,j=dataOff;i<d.length;i+=4){u[j++]=d[i];u[j++]=d[i+1];u[j++]=d[i+2]}return new Blob([buf],{type:'image/tiff'})}
 {const t=document.createElement('canvas');t.width=t.height=2;if(!t.toDataURL('image/webp').startsWith('data:image/webp'))$('xFmt').querySelector('option[value=webp]')?.remove()}
+
+/* ---------- Pro (one-time purchase, offline activation) ---------- */
+let PRO=false;const PUBK={"kty":"EC","x":"sDfOYlOhc1Tq_g04Yx86uUFWEvtwB3FLlBVpq52M9Wg","y":"iyiT0u0tUuuDP8_mnBeCx1xJAfXbeOxm_Aiv28uK0zk","crv":"P-256"},PAY_EMAIL='wolfhks@gmail.com';
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function checkLic(code){try{code=String(code||'').trim();const m=code.match(/lic=([\w\-]+\.[\w\-]+)/);if(m)code=m[1];const [a,b]=code.split('.');if(!a||!b)return null;
+ const k=await crypto.subtle.importKey('jwk',PUBK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(b),new TextEncoder().encode(a));if(!ok)return null;
+ const info=JSON.parse(new TextDecoder().decode(b64u(a)));return{code:a+'.'+b,info}}catch(e){return null}}
+function setPro(r){PRO=!!r;document.body.classList.toggle('isPro',PRO);$('proOn').style.display=PRO?'block':'none';$('proOff').style.display=PRO?'none':'block';if(r)$('proWho').textContent=(r.info.n||'')+(r.info.e?' · '+r.info.e:'')}
+function openPro(){$('dPro').classList.add('on')}
+$('bPro').onclick=openPro;
+$('proPay').href='https://www.paypal.com/cgi-bin/webscr?'+new URLSearchParams({cmd:'_xclick',business:PAY_EMAIL,item_name:'Falcon Raw - Full version (lifetime)',amount:'19.00',currency_code:'USD',no_shipping:'1',return:location.origin+location.pathname+'#paid',cancel_return:location.origin+location.pathname}).toString();
+async function activate(code,quiet){const r=await checkLic(code);if(!r){if(!quiet)toast('الكود غير صحيح، تأكد منه');return false}try{localStorage.setItem('falcon:lic',r.code)}catch{}setPro(r);if(!quiet)toast('✓ تم تفعيل النسخة الكاملة');return true}
+$('proAct').onclick=()=>activate($('proCode').value);
+function freeMark(ctx,R){const s=Math.max(14,Math.round(Math.min(R.w,R.h)*.035));ctx.save();ctx.font=`600 ${s}px system-ui,sans-serif`;ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillStyle='rgba(255,255,255,.55)';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=s/4;ctx.fillText('Falcon Raw',R.x+R.w-s*.7,R.y+R.h-s*.5);ctx.restore()}
+(async()=>{const h=location.hash;let done=false;
+ if(/lic=/.test(h)){done=await activate(h);history.replaceState(null,'',location.pathname);if(done)openPro()}
+ if(!done){const c=localStorage.getItem('falcon:lic');if(c){const r=await checkLic(c);setPro(r)}else setPro(null)}
+ if(h==='#paid'){history.replaceState(null,'',location.pathname);openPro();toast('شكراً! بيوصلك رابط التفعيل على إيميلك قريب')}})();
 $('bSmart').onclick=smartEdit;
 }
 </script>
