@@ -1,7 +1,7 @@
 {
-  "name": "مختبر الرو",
-  "short_name": "مختبر الرو",
-  "description": "تحرير صور RAW على التاب بدون إنترنت",
+  "name": "Falcon Raw",
+  "short_name": "Falcon Raw",
+  "description": "Falcon Raw: تحرير وتصفح صور RAW بدون إنترنت",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",

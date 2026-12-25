@@ -1,6 +1,6 @@
 // يحفظ كل ملفات التطبيق داخل الجهاز عشان يشتغل بدون إنترنت
 // غيّر رقم الإصدار مع كل تحديث
-const VERSION='1.2.2';
+const VERSION='1.3.0';
 const V='rawlab-'+VERSION;
 const FILES=['./','index.html','manifest.json','lib/index.js','lib/worker.js','lib/libraw.wasm',
  'lib/ort/ort.wasm.min.js','lib/ort/ort-wasm-simd-threaded.mjs','lib/ort/ort-wasm-simd-threaded.wasm','models/u2netp.js',
