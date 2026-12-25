@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#26282c"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf7a"/><stop offset=".55" stop-color="#e8b04a"/><stop offset="1" stop-color="#b9781f"/></linearGradient>
+  <radialGradient id="glass" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#3b5d86"/><stop offset=".55" stop-color="#121a26"/><stop offset="1" stop-color="#040506"/></radialGradient>
+  <clipPath id="ring"><circle cx="256" cy="256" r="188"/></clipPath>
+ </defs>
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <!-- lens barrel -->
+ <circle cx="256" cy="256" r="206" fill="none" stroke="url(#gold)" stroke-width="10"/>
+ <circle cx="256" cy="256" r="190" fill="#15171a" stroke="#3a3c40" stroke-width="3"/>
+ <g stroke="#e8b04a" stroke-width="3" opacity=".55">
+  <path d="M256 54v14M256 444v14M54 256h14M444 256h14M113 113l10 10M389 389l10 10M113 399l10-10M389 123l10-10"/>
+ </g>
+ <!-- falcon head -->
+ <g clip-path="url(#ring)">
+  <path fill="url(#gold)" d="M122 470 C116 380 126 300 158 240 C188 184 238 150 296 144 C330 141 356 152 374 172 C392 180 410 194 420 214 C428 232 426 250 414 262 C410 250 404 244 396 242 C390 246 380 246 368 244 C360 266 346 296 330 322 C310 356 300 400 306 470 Z"/>
+  <path fill="#8a5814" d="M396 242 C404 244 410 250 414 262 C424 252 428 236 424 222 C422 238 412 246 396 242 Z"/>
+  <path fill="none" stroke="#3a2306" stroke-width="5" stroke-linecap="round" d="M346 236 C360 240 376 242 396 240"/>
+  <path fill="#f9dc8f" opacity=".9" d="M366 168 C380 172 394 180 404 192 C390 192 376 188 362 180 Z"/>
+  <path fill="#141518" d="M300 228 C314 236 318 254 314 276 C310 296 302 312 294 320 C286 306 282 286 284 264 C286 248 292 236 300 228 Z"/>
+  <path fill="#141518" opacity=".9" d="M214 172 C246 152 292 146 328 158 C302 160 280 170 262 184 C244 180 228 176 214 172 Z"/>
+ <!-- eye = camera lens -->
+  <circle cx="316" cy="204" r="34" fill="#0c0d0f" stroke="url(#gold)" stroke-width="6"/>
+  <circle cx="316" cy="204" r="24" fill="url(#glass)"/>
+  <g fill="none" stroke="#e8b04a" stroke-width="1.6" opacity=".7">
+   <path d="M316 184 L333 194 L333 214 L316 224 L299 214 L299 194 Z"/>
+   <path d="M316 184 L324 200 M333 194 L322 208 M333 214 L314 212 M316 224 L308 208 M299 214 L310 200 M299 194 L318 196"/>
+  </g>
+  <circle cx="308" cy="196" r="5" fill="#fff" opacity=".85"/>
+  <circle cx="323" cy="212" r="2.2" fill="#fff" opacity=".5"/>
+ </g>
+</svg>
